@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator studio, PrvtView</title>
+<meta name="description" content="Add your show, sell tickets and get paid.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ea,#04191c);--ink:light-dark(#0f0d0e,#fff4dc);--soft:light-dark(#4d463d,#cfe3df);--line:light-dark(#e2d3b4,#1d5f63)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#08393d;border-bottom:4px solid #d2232f}
+header div,main,footer div{max-width:760px;margin:auto;padding:0 20px}
+header div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:12px}
+header img{display:block;width:124px;height:auto;margin-right:auto}
+header a{color:#fff4dc;font-weight:600;padding:10px 0}
+main{padding-block:36px 64px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(36px,7vw,52px);margin:0 0 10px}h2{font-size:25px;margin:38px 0 6px}
+p,li{max-width:66ch}ul{padding-left:22px}li{margin:6px 0}a{color:inherit}
+.d{color:var(--soft)}.note{border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+:focus-visible{outline:3px solid #d2232f;outline-offset:3px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer div{padding-block:20px}
+
+[hidden]{display:none!important}
+main{max-width:860px}header div,footer div{max-width:860px}.card h2+label{margin-top:14px}h3{font-size:18px;margin:0 0 12px}
+header button{background:none;border:0;color:#fff4dc;font:600 17px Archivo,system-ui,sans-serif;padding:10px 0;cursor:pointer}
+label,legend{display:block;font-weight:600;margin:0 0 16px}label small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+input:not([type=checkbox],[type=radio]),select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:9px 12px;border:1px solid light-dark(#8d7f66,#5c9396);border-radius:10px;background:light-dark(#fff,#0a2b2e);color:inherit;font:inherit}
+input[type=file]{padding:10px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:#d2232f;margin:0 10px 0 0;flex:none}
+.ck{display:flex;align-items:flex-start;gap:0;font-weight:400}.ck input{margin-top:3px}
+.b{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:#0d4a4f;color:#fff;font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}
+.b.go{background:#d2232f}.b:disabled{opacity:.55;cursor:default}.b.plain{background:none;color:inherit;text-decoration:underline;padding-inline:4px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px;align-items:end}
+.card{border-top:1px solid var(--line);padding:26px 0}.card>h2{margin:0 0 4px}
+.shows{list-style:none;padding:0;margin:22px 0}.shows li{max-width:none;margin:0;border-top:1px solid var(--line)}
+.shows button{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;min-height:68px;padding:14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.shows b{font-size:19px}.shows span{color:var(--soft);font-size:15px}.shows .n{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-variant-numeric:tabular-nums;color:inherit;font-size:17px}
+.done{color:light-dark(#0b6b4b,#7fe0b4);font-weight:600}.err{color:light-dark(#b3121f,#ffb3b3);font-weight:600;min-height:1.6em;margin:8px 0}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;max-width:420px;margin:14px 0}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}dl .s{font-weight:700}
+progress{width:100%;height:14px;accent-color:#d2232f}
+.looks{display:flex;flex-wrap:wrap;gap:10px}.looks label{display:flex;align-items:center;font-weight:400;margin:0;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:10px;min-height:48px}
+.looks i{width:54px;height:26px;border-radius:5px;margin-right:9px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+#player{position:relative;margin-top:14px}#player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:10px}
+dialog{max-width:min(92vw,460px);border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}dialog::backdrop{background:rgba(4,25,28,.6)}dialog p{margin:0 0 14px}dialog textarea{margin-bottom:14px}
+#say{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(92vw,520px);padding:12px 18px;border-radius:12px;background:#0f0d0e;color:#fff4dc;font-weight:600}
+</style>
+</head>
+<body>
+<header><div><a href="./" aria-label="PrvtView home" style="margin-right:auto;padding:0"><img src="logo.svg" alt="PrvtView" width="124" height="58"></a><a href="support.html">Support</a><button id="out" hidden>Sign out</button></div></header>
+<main>
+<section id="vWait"><p>Opening your studio.</p></section>
+<section id="vShut" hidden><h1>The studio opens soon</h1><p>This is where you'll add your film, comedy special or performance and sell tickets to it. Want to be one of the first? Write to <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a>.</p></section>
+
+<section id="vIn" hidden><h1>Put your show on</h1><p>Add a film, comedy special or performance for free. Set your price, share the link, and get paid for every ticket. PrvtView takes 10% plus $0.49 per paid ticket, and nothing if you don't sell.</p>
+<form id="fMail" style="max-width:420px;margin-top:26px"><label>Your email<input id="mail" type="email" autocomplete="email" required></label><button class="b go">Email me a code</button><p class="d" style="font-size:15px">You need to be 18 or older to sell tickets. By continuing you agree to our <a href="privacy.html">privacy policy</a>.</p></form>
+<form id="fCode" style="max-width:420px;margin-top:26px" hidden><p id="sent"></p><label>Code from your email<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label><div class="row"><button class="b go">Sign in</button><button type="button" class="b plain" id="other">Use a different email</button></div></form><p class="err" role="alert"></p></section>
+
+<section id="vName" hidden><h1>What should we call you?</h1><p>This goes on the marquee above every show, like "Ay Eye Studio presents".</p><form id="fName" style="max-width:420px"><label>Studio or artist name<input id="studio" maxlength="80" required></label><button class="b go">Open my studio</button></form><p class="err" role="alert"></p></section>
+
+<section id="vList" hidden><div class="row"><h1 id="who" style="margin-right:auto"></h1><button class="b go" id="add">Add a show</button></div><p id="total" class="d"></p><ul class="shows" id="shows"></ul>
+<div class="card"><h2>Getting paid</h2><p id="payP"></p><button class="b" id="pay"></button></div><p class="err" role="alert"></p>
+<div class="card" id="staff" hidden><h2>Waiting for review</h2><ul class="shows" id="queue"></ul><h2>Reports</h2><ul class="shows" id="reports"></ul></div></section>
+
+<section id="vShow" hidden><button class="b plain" id="back" style="padding-left:0">All shows</button><h1 id="sT"></h1><p id="sS"></p>
+<div id="live" hidden><dl><dt>Tickets sold</dt><dd id="nT"></dd><dt>Started watching</dt><dd id="nW"></dd><dt>Refunded</dt><dd id="nR"></dd><dt class="s">You've earned</dt><dd class="s" id="nE"></dd></dl><div class="row"><button class="b go" id="share">Copy invite link</button><button class="b" id="shut">Stop selling tickets</button></div><p class="d">When you stop selling, everyone who already has a ticket keeps the time they paid for.</p></div>
+<div id="edit">
+<form id="fShow" class="card"><h2>1. Your show</h2>
+<label>Title<input id="title" maxlength="80" required></label>
+<label>Line under the title<small>Shown on the marquee and in the listings.</small><input id="line" maxlength="100" placeholder="World premiere"></label>
+<div class="two"><label>Kind of show<select id="kind"><option value="film">Film</option><option value="series">Series</option><option value="comedy">Comedy</option><option value="music">Music</option><option value="stage">Stage</option><option value="art">Art</option><option value="other">Other</option></select></label>
+<label>Who it's for<select id="age" required><option value="NR">Choose one</option><option value="G">Everyone</option><option value="PG">Parental guidance</option><option value="13+">13 and older</option><option value="16+">16 and older</option><option value="18+">Adults, no explicit content</option></select></label></div>
+<fieldset><legend style="margin-bottom:6px">Theater look</legend><div class="looks" id="looks"></div></fieldset>
+<h3 style="margin-top:26px">Tickets</h3><div class="two"><label>Price in dollars<small>0 makes it free.</small><input id="price" type="number" min="0" max="500" step="0.01" inputmode="decimal" required></label>
+<label>How long they can watch<small>Starts when they press play.</small><select id="hours"><option value="24">24 hours</option><option value="48">48 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></label>
+<label>Doors open<small id="tz"></small><input id="opens" type="datetime-local"></label>
+<label>Ticket limit<small>Leave empty for no limit.</small><input id="limit" type="number" min="1" max="100000" inputmode="numeric"></label></div>
+<label class="ck"><input type="checkbox" id="passes">The buyer pays the booking fee</label>
+<label class="ck"><input type="checkbox" id="mark">Show each viewer's ticket code faintly over the picture, so a leak can be traced</label>
+<dl><dt>Fan pays</dt><dd id="eF"></dd><dt>PrvtView keeps</dt><dd id="eP"></dd><dt class="s">You keep per ticket</dt><dd class="s" id="eY"></dd></dl>
+<div class="row"><button class="b go" id="save">Save</button><span id="saved" class="d" role="status"></span></div></form>
+<div class="card" id="cFilm"><h2>2. Your film</h2><p id="filmP" role="status"></p><progress id="bar" max="1" value="0" hidden aria-label="Upload"></progress>
+<form id="fFilm"><label class="ck"><input type="checkbox" id="rights" required>I hold the rights to this work, including the music, voices and likenesses in it</label><label>Video file<small>MP4 or MOV, up to 20 GB. Keep this page open while it uploads.</small><input type="file" id="file" accept="video/*" required></label><button class="b" id="up">Upload film</button></form><div class="row"><button class="b" id="watch" hidden>Watch it back</button><button class="b plain" id="swap" hidden>Use a different file</button></div><div id="player"></div></div>
+<div class="card" id="cSend"><h2>3. Open the doors</h2><p id="sendP"></p><ul id="missing"></ul><button class="b go" id="send">Send for review</button></div>
+</div><p class="err" role="alert"></p></section>
+<div id="say" role="status" hidden></div>
+<dialog id="dAsk" aria-labelledby="askT"><form method="dialog"><p id="askT"></p><textarea id="askI" rows="3" maxlength="500" aria-labelledby="askT"></textarea><div class="row"><button class="b go" value="yes" id="askY"></button><button class="b" value="no" formnovalidate>Cancel</button></div></form></dialog>
+</main>
+<footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),S=self.PRVT&&self.PRVT.url?self.PRVT:null,usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+let ses=null,studio=null,pay=null,shows=[],sales={},cur=null,film=null,poll,sending=false,dirty=false;
+let st;const say=m=>{$('say').textContent=m;$('say').hidden=false;clearTimeout(st);st=setTimeout(()=>$('say').hidden=true,4200)};
+const ask=(t,yes,input)=>new Promise(ok=>{const d=$('dAsk');$('askT').textContent=t;$('askY').textContent=yes;$('askI').hidden=!input;$('askI').required=!!input;$('askI').value=input&&input!==true?input:'';d.returnValue='no';d.onclose=()=>ok(d.returnValue==='yes'&&(input?$('askI').value.trim():true));d.showModal()});
+const view=v=>{document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==v);$('out').hidden=!ses;document.querySelectorAll('.err').forEach(e=>e.textContent='');scrollTo(0,0)};
+const oops=e=>{const x=[...document.querySelectorAll('main>section')].find(s=>!s.hidden)?.querySelector('.err');if(e.status===401&&ses){setSes(null);view('vIn')}if(x&&x.isConnected&&!x.closest('[hidden]')){x.textContent=e.message;x.scrollIntoView({block:'nearest'})}else say(e.message)};
+/* runs one action per button press, and shows what went wrong */
+const act=(b,fn)=>async e=>{e&&e.preventDefault&&e.preventDefault();b=b||e.submitter;document.querySelectorAll('.err').forEach(x=>x.textContent='');if(b)b.disabled=true;try{await fn(e)}catch(x){oops(x)}finally{if(b)b.disabled=false}};
+
+/* ---------- server ---------- */
+const setSes=j=>{ses=j&&{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Date.now()/1000+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}};try{ses?localStorage.setItem('prvtview.studio',JSON.stringify(ses)):localStorage.removeItem('prvtview.studio')}catch(e){}};
+const raw=async(path,o={})=>{let r;try{r=await fetch(S.url+path,{method:o.method||(o.body?'POST':'GET'),headers:{apikey:S.key,'Content-Type':'application/json',...(o.token?{Authorization:'Bearer '+o.token}:{}),...(o.back?{Prefer:'return=representation'}:{})},body:o.body&&JSON.stringify(o.body)})}catch(e){throw Object.assign(new Error('No connection. Check your internet and try again.'),{offline:true})}
+ const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error((j&&(j.message||j.msg||j.error_description))||'Something went wrong. Try again in a minute.'),{status:r.status,code:j&&j.code});return j};
+let renew;const token=async()=>{if(!ses)throw Object.assign(new Error('Please sign in again.'),{status:401});if(ses.expires_at*1000<Date.now()+6e4){renew=renew||raw('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:ses.refresh_token}}).then(setSes).finally(()=>renew=null);try{await renew}catch(e){throw e.offline?e:Object.assign(new Error('Please sign in again.'),{status:401})}}return ses.access_token};
+const api=async(p,o={})=>raw(p,{...o,token:await token()}),fn=(n,b)=>api('/functions/v1/'+n,{body:b}),rpc=(n,b={})=>api('/rest/v1/rpc/'+n,{body:b});
+const go=u=>S.go?S.go(u):location.assign(u);
+
+/* ---------- signing in ---------- */
+$('fMail').onsubmit=act(null,async()=>{const email=$('mail').value.trim();await raw('/auth/v1/otp',{body:{email,create_user:true}});$('sent').textContent='We sent a code to '+email+'.';$('fMail').hidden=true;$('fCode').hidden=false;$('code').value='';$('code').focus()});
+$('fCode').onsubmit=act(null,async()=>{setSes(await raw('/auth/v1/verify',{body:{type:'email',email:$('mail').value.trim(),token:$('code').value.trim()}}));await home()});
+$('other').onclick=()=>{$('fMail').hidden=false;$('fCode').hidden=true};
+$('out').onclick=async()=>{if(!await leave())return;const t=ses.access_token;setSes(null);clearTimeout(poll);raw('/auth/v1/logout',{method:'POST',token:t}).catch(()=>{});$('fMail').hidden=false;$('fCode').hidden=true;view('vIn')};
+$('fName').onsubmit=act(null,async()=>{const n=$('studio').value.trim();if(!n)throw new Error('Type a name first.');await api('/rest/v1/creators',{back:true,body:{owner_id:ses.user.id,studio_name:n,slug:slug(n)}});await home()});
+const slug=n=>((n.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'show')+'-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>(x%36).toString(36)).join('')).replace(/^-/,'');
+
+/* ---------- all shows ---------- */
+const COLS='id,slug,title,tagline,kind,status,age_rating,lobby,watch_window_hours,price_cents,ticket_limit,buyer_pays_fee,opens_at,submitted_at,removed_reason,video_assets(status,title,duration_seconds)';
+const load=async()=>{const c=await api('/rest/v1/creators?select=id,studio_name,creator_payouts(payouts_enabled,stripe_account_id)&owner_id=eq.'+ses.user.id);studio=c[0]||null;if(!studio)return;const p=studio.creator_payouts;pay=Array.isArray(p)?p[0]:p;
+ const[r,s]=await Promise.all([api('/rest/v1/rooms?select='+COLS+'&creator_id=eq.'+studio.id+'&order=created_at.desc'),rpc('my_sales')]);shows=r;sales=Object.fromEntries(s.map(x=>[x.room_id,x]))};
+const state=r=>r.status==='removed'?'Taken down':r.status==='closed'?'Sales closed':r.status!=='draft'?(r.opens_at&&Date.parse(r.opens_at)>Date.now()?'On sale, doors open '+when(r.opens_at):'On sale now'):r.submitted_at?'In review':r.removed_reason?'Needs a change':'Not finished';
+const when=d=>new Date(d).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const row=(title,sub,n,fn)=>{const l=document.createElement('li'),b=document.createElement('button');[['b',title],['span',sub],['span',n]].forEach(([t,x],i)=>{const e=document.createElement(t);e.textContent=x;if(i===2)e.className='n';b.append(e)});b.onclick=fn;l.append(b);return l};
+const home=async()=>{clearTimeout(poll);cur=null;dirty=false;await load();if(!studio){view('vName');return}
+ $('who').textContent=studio.studio_name;const T=Object.values(sales),n=T.reduce((a,x)=>a+ +x.tickets,0);$('total').textContent=shows.length?n.toLocaleString('en-US')+(n===1?' ticket':' tickets')+' sold, '+usd(T.reduce((a,x)=>a+ +x.net_cents,0))+' earned':'Add your first show. It takes about five minutes, plus the upload.';
+ $('shows').replaceChildren(...shows.map(r=>row(r.title,state(r),r.status==='draft'?'':(+(sales[r.id]||{}).tickets||0)+' sold',()=>open(r))));
+ const ok=pay&&pay.payouts_enabled;$('payP').textContent=ok?'Stripe sends your earnings to your bank.':pay&&pay.stripe_account_id?"Stripe still needs a few details, or is checking the ones you gave.":'Stripe pays you. You give your bank details to them, and we never see them. You only need this for paid shows.';$('pay').textContent=ok?'Update my details':pay&&pay.stripe_account_id?'Continue with Stripe':'Set up payments';
+ view('vList');rpc('am_staff').then(y=>{$('staff').hidden=!y;if(y)review()},()=>{})};
+$('pay').onclick=act($('pay'),async()=>{const j=await fn('creator-onboarding',{});go(j.url)});
+$('add').onclick=()=>open(null);
+$('back').onclick=async()=>{if(await leave())home().catch(oops)};
+const leave=async()=>!(sending||dirty)||await ask(sending?'Your film is still uploading. Leave and stop it?':'You have changes you haven\'t saved. Leave anyway?','Leave')&&(stop(),true);
+addEventListener('beforeunload',e=>{if(sending||dirty)e.preventDefault()});
+
+/* ---------- one show ---------- */
+const LOOK={flagship:['Flagship','#17565b','#9d101c','#ffd9a0'],neon:['Neon','#2f2160','#c2186b','#4ff0e4'],gala:['White gala','#6b655b','#c9c2b4','#ffffff'],drive:['Sunset','#1d6358','#d4571a','#ffb25e']};
+$('looks').innerHTML=Object.entries(LOOK).map(([k,l])=>`<label><input type="radio" name="look" value="${k}"><i style="background:linear-gradient(90deg,${l[1]} 0 34%,${l[2]} 34% 67%,${l[3]} 67%)"></i>${l[0]}</label>`).join('');
+$('tz').textContent='Your time zone. Leave empty to open right after review.';
+const local=d=>{const x=new Date(d);return new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const open=r=>{clearTimeout(poll);cur=r;film=r&&(Array.isArray(r.video_assets)?r.video_assets[0]:r.video_assets)||null;dirty=false;const x=r||{title:'',tagline:'',kind:'film',age_rating:'NR',lobby:{},price_cents:500,watch_window_hours:48,buyer_pays_fee:true};
+ $('title').value=x.title;$('line').value=x.tagline||'';$('kind').value=x.kind;$('age').value=x.age_rating;$('price').value=(x.price_cents/100).toFixed(2).replace('.00','');$('hours').value=x.watch_window_hours||48;$('opens').value=x.opens_at?local(x.opens_at):'';$('limit').value=x.ticket_limit||'';$('passes').checked=x.buyer_pays_fee;$('mark').checked=!(x.lobby&&x.lobby.mark===false);
+ (document.querySelector(`[name=look][value="${x.lobby&&x.lobby.theme}"]`)||document.querySelector('[name=look]')).checked=true;$('player').replaceChildren();$('fFilm').reset();$('saved').textContent='';view('vShow');draw();if(film&&!['ready','failed'].includes(film.status)&&r.status==='draft')check()};
+const money=()=>{const p=Math.round((+$('price').value||0)*100),f=p>0?Math.round(p*.1)+49:0,b=$('passes').checked;$('eF').textContent=usd(p+(b?f:0));$('eP').textContent=usd(f);$('eY').textContent=usd(p-(b?0:f))};
+const draw=()=>{const r=cur,d=!r||r.status==='draft',s=r&&sales[r.id]||{};$('sT').textContent=r?r.title:'Add a show';$('sS').textContent=!r?'Fill in the details, add your film, then send it to us for a quick look.':r.status==='removed'?'This show was taken down. '+(r.removed_reason||''):r.status==='draft'&&r.submitted_at?"We're looking at it now. We'll open the doors once it's approved. Any change you make means sending it again.":r.status==='draft'&&r.removed_reason?'We need a change before this can open: '+r.removed_reason:d?'Not on sale yet.':state(r)+'.';
+ $('edit').hidden=!d;$('live').hidden=d;if(!d){$('nT').textContent=s.tickets||0;$('nW').textContent=s.watched||0;$('nR').textContent=s.refunded||0;$('nE').textContent=usd(+s.net_cents||0);$('share').hidden=$('shut').hidden=!['scheduled','open'].includes(r.status)}
+ $('save').textContent=r?'Save changes':'Save and add the film';$('cFilm').hidden=$('cSend').hidden=!r;money();
+ const f=film&&film.status,m=film&&film.duration_seconds?', '+Math.max(1,Math.round(film.duration_seconds/60))+' min':'';
+ $('filmP').textContent=sending?$('filmP').textContent:!f?'Your film goes straight to our video service. People can watch it, and there is no download button.':f==='ready'?film.title+m+'. Ready to watch.':f==='failed'?"We couldn't read that file. Try exporting it as an MP4.":f==='processing'?film.title+' is uploaded. Getting it ready for every screen. You can close this page.':'The upload of '+film.title+" didn't finish. Choose the file again.";$('filmP').className=f==='ready'?'done':'';
+ $('fFilm').hidden=sending||f==='ready'||f==='processing';$('watch').hidden=f!=='ready';$('swap').hidden=sending||!(f==='ready'||f==='processing');
+ const L=[];if(r){if(!f||f==='failed'||f==='uploading')L.push('Add your film');else if(f==='processing')L.push('Wait for your film to be ready');if(r.age_rating==='NR')L.push("Choose who it's for");if(r.price_cents>0&&!(pay&&pay.payouts_enabled))L.push('Set up payments, on the All shows page')}
+ $('missing').replaceChildren(...L.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('send').hidden=!!(r&&r.submitted_at);$('send').disabled=!!L.length;$('sendP').textContent=r&&r.submitted_at?'Sent. We watch every show before it opens.':L.length?'Before you can send it:':'Everything is in place. We watch every show before it opens.'};
+$('fShow').addEventListener('input',()=>{dirty=true;$('saved').textContent='Not saved yet';money()});
+$('fShow').onsubmit=act($('save'),async()=>{const p=Math.round(+$('price').value*100);if(p>0&&p<100)throw new Error('Paid tickets start at $1. Use 0 for a free show.');if(!$('passes').checked&&p>0&&p<=Math.round(p*.1)+49)throw new Error('At that price the fee is more than the ticket. Raise the price, or let the buyer pay the fee.');
+ const o=$('opens').value,b={title:$('title').value.trim(),tagline:$('line').value.trim()||null,kind:$('kind').value,age_rating:$('age').value,lobby:{theme:document.querySelector('[name=look]:checked').value,mark:$('mark').checked},access:'window',watch_window_hours:+$('hours').value,price_cents:p,ticket_limit:+$('limit').value||null,buyer_pays_fee:$('passes').checked,opens_at:o?new Date(o).toISOString():null};
+ if(!b.title)throw new Error('Give your show a title.');const isNew=!cur;
+ const g=isNew?await api('/rest/v1/rooms?select='+COLS,{back:true,body:{...b,creator_id:studio.id,slug:slug(b.title)}}):await api('/rest/v1/rooms?select='+COLS+'&status=eq.draft&id=eq.'+cur.id,{method:'PATCH',back:true,body:b});
+ if(!g||!g[0])throw new Error('This show is no longer a draft. Go back to All shows to see where it is.');cur=g[0];dirty=false;const i=shows.findIndex(x=>x.id===cur.id);i<0?shows.unshift(cur):shows[i]=cur;draw();$('saved').textContent='Saved';if(isNew){$('cFilm').scrollIntoView({block:'start'})}});
+
+/* ---------- the film: sent in pieces, so a dropped connection doesn't start it over ---------- */
+const PART=32*1024*1024;let xhr=null,job=0;
+const stop=()=>{job++;sending=false;dirty=false;if(xhr)xhr.abort();$('bar').hidden=true};
+const put=(url,file,a,b,on)=>S.put?S.put(url,file,a,b,on):new Promise((ok,no)=>{const x=xhr=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('Content-Range',`bytes ${a}-${b-1}/${file.size}`);x.upload.onprogress=e=>on(a+e.loaded);x.onload=()=>[200,201,308].includes(x.status)?ok():no(Object.assign(new Error('The upload was refused.'),{final:x.status>=400&&x.status<500&&x.status!==408&&x.status!==429}));x.onerror=()=>no(new Error('The connection dropped.'));x.onabort=()=>no(Object.assign(new Error('Stopped.'),{final:true}));x.send(file.slice(a,b))});
+$('fFilm').onsubmit=act($('up'),async()=>{const f=$('file').files[0],id=cur.id,me=++job;if(!f)return;const{url}=await fn('film',{room_id:id,start:true,name:f.name,size:f.size,rights:$('rights').checked});if(me!==job)return;
+ film={status:'uploading',title:f.name};cur.submitted_at=null;sending=true;$('bar').hidden=false;$('bar').value=0;draw();
+ const on=n=>{if(me!==job)return;const k=Math.min(1,n/f.size);$('bar').value=k;$('filmP').textContent='Uploading '+f.name+', '+Math.floor(k*100)+'%. Keep this page open.'};on(0);
+ try{for(let a=0;a<f.size;){const b=Math.min(f.size,a+PART);for(let t=0;;t++){try{await put(url,f,a,b,on);break}catch(e){if(e.final||t>=6||me!==job)throw e;$('filmP').textContent='Connection dropped. Trying again.';await new Promise(r=>setTimeout(r,1500*2**t))}}if(me!==job)return;a=b}
+  film.status='processing'}
+ catch(e){if(me!==job)return;throw new Error("The upload didn't finish. Check your connection, then choose the file again.")}
+ finally{if(me===job){sending=false;$('bar').hidden=true;draw()}}
+ if(film.status==='processing')check(4000)});
+const check=(wait=0)=>{clearTimeout(poll);const id=cur.id;poll=setTimeout(async()=>{if(!cur||cur.id!==id||sending)return;try{const j=await fn('film',{room_id:id,check:true});if(!cur||cur.id!==id||sending)return;const was=film.status;
+  if(!(j.status==='uploading'&&was==='processing'))film.status=j.status;if(j.minutes)film.duration_seconds=j.minutes*60;cur.video_assets=[film];draw();if(film.status==='ready'&&was!=='ready')say('Your film is ready')}catch(e){}
+ if(cur&&cur.id===id&&film&&film.status==='processing')check(8000)},wait)};
+$('swap').onclick=()=>{$('fFilm').hidden=false;$('swap').hidden=true;$('player').replaceChildren();$('file').focus()};
+const show=async(id,box)=>{const j=await fn('film',{room_id:id,preview:true}),f=document.createElement('iframe');f.src=j.embed;f.title='Your film';f.allow='encrypted-media; autoplay; fullscreen';f.allowFullscreen=true;box.replaceChildren(f)};
+$('watch').onclick=act($('watch'),()=>show(cur.id,$('player')));
+$('send').onclick=act(null,async()=>{if(dirty)throw new Error('Save your changes first.');$('send').disabled=true;const{missing}=await fn('submit-room',{room_id:cur.id});if(missing.length){await load();open(shows.find(r=>r.id===cur.id));throw new Error('Something is still missing. Check the list and try again.')}cur.submitted_at=new Date().toISOString();cur.removed_reason=null;draw();say("Sent. We'll look at it soon.")});
+$('share').onclick=()=>{const u=new URL('watch.html?room='+cur.id,S.site||location.href).href,t=`${cur.title}, by ${studio.studio_name}. ${cur.price_cents?'Tickets '+usd(cur.price_cents):'Free tickets'} on PrvtView: ${u}`;navigator.clipboard.writeText(t).then(()=>say('Invite copied. Paste it anywhere.'),()=>ask('Copy your invite:','Done',t))};
+$('shut').onclick=act($('shut'),async()=>{if(!await ask('Stop selling tickets to '+cur.title+'? You can\'t reopen it yourself.','Stop selling'))return;await rpc('close_room',{p_room:cur.id});cur.status='closed';draw();say('Sales are closed')});
+
+/* ---------- PrvtView staff ---------- */
+const none=t=>{const l=document.createElement('li');l.textContent=t;l.style.padding='14px 0';return l};
+const review=async()=>{const j=await fn('review-room',{list:true});
+ $('queue').replaceChildren(...(j.waiting.length?j.waiting.map(r=>{const l=row(r.title,(r.creators?r.creators.studio_name:'')+', '+r.age_rating+', '+usd(r.price_cents),'Look',()=>{if(l.children.length>1){l.lastChild.remove();return}const d=document.createElement('div'),p=document.createElement('div'),q=document.createElement('div'),yes=document.createElement('button'),no=document.createElement('button');q.className='row';q.style.margin='12px 0 18px';yes.className='b go';no.className='b';yes.textContent='Approve';no.textContent='Send back with a note';p.id='';p.style.cssText='aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden';q.append(yes,no);d.append(p,q);l.append(d);show(r.id,p).then(()=>{p.firstChild.style.cssText='width:100%;height:100%;border:0'},oops);
+  yes.onclick=act(yes,async()=>{await fn('review-room',{room_id:r.id,approve:true});say(r.title+' is on sale');await review()});no.onclick=act(no,async()=>{const why=await ask('What needs to change? The creator will read this.','Send back',true);if(!why)return;await fn('review-room',{room_id:r.id,send_back:true,reason:why});say('Sent back');await review()})});return l}):[none('Nothing waiting.')]));
+ $('reports').replaceChildren(...(j.reports.length?j.reports.map(x=>row(x.rooms.title,x.reason+(x.details?': '+x.details:''),'Take down',act(null,async()=>{const why=await ask('Take down '+x.rooms.title+'? It stops playing for everyone at once. Write the reason.','Take down',true);if(!why)return;await fn('review-room',{room_id:x.rooms.id,approve:false,reason:why});say('Taken down');await review()}))):[none('No reports.')]))};
+
+/* ---------- start ---------- */
+(async()=>{if(!S){view('vShut');return}try{setSes(JSON.parse(localStorage.getItem('prvtview.studio')||'null'))}catch(e){}if(S.session&&!ses)setSes(S.session);if(!ses){view('vIn');return}
+ const q=new URLSearchParams(location.search);try{await home();if(q.has('payouts')){history.replaceState(null,'',location.pathname);if(!(pay&&pay.payouts_enabled))say('Stripe can take a minute to confirm. Refresh this page to check.')}}catch(e){if(e.status===401){setSes(null);view('vIn')}else{view('vIn');oops(e)}}})();
+}
+</script>
+</body>
+</html>

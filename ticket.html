@@ -29,9 +29,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer 
 <header><div><a href="./" aria-label="PrvtView home" style="margin-right:auto;padding:0"><img src="logo.svg" alt="PrvtView" width="124" height="58"></a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div></header>
 <main>
 <h1 id="h">Your ticket is on its way</h1>
-<p id="p">Go back to the PrvtView app. Your seat will be waiting there in a few seconds.</p>
+<p id="p">Go back to the PrvtView app. Your ticket will be there in a few seconds.</p>
 <p>Something wrong? Write to <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a>.</p>
-<script>if(location.search.includes('cancelled')){document.getElementById('h').textContent='No ticket this time';document.getElementById('p').textContent='You left checkout before paying, so nothing was charged. Go back to the PrvtView app to pick another seat.'}</script>
+<script>if(location.search.includes('cancelled')){document.getElementById('h').textContent='No ticket this time';document.getElementById('p').textContent='You left checkout before paying, so nothing was charged. Go back to the PrvtView app whenever you like.'}
+try{if(localStorage.getItem('prvtview.session')){const a=document.createElement('a');a.href='watch.html';a.textContent='Go to the theater';const q=document.createElement('p');q.append(a);document.getElementById('p').after(q)}}catch(e){}</script>
 </main>
 <footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
 </body>
