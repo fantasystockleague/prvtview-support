@@ -64,7 +64,7 @@ dialog{max-width:min(92vw,460px);border:0;border-radius:16px;padding:22px;backgr
 
 <section id="vName" hidden><h1>What should we call you?</h1><p>This goes on the marquee above every show, like "Ay Eye Studio presents".</p><form id="fName" style="max-width:420px"><label>Studio or artist name<input id="studio" maxlength="80" required></label><button class="b go">Open my studio</button></form><p class="err" role="alert"></p></section>
 
-<section id="vList" hidden><div class="row"><h1 id="who" style="margin-right:auto"></h1><button class="b go" id="add">Add a show</button></div><p id="total" class="d"></p><ul class="shows" id="shows"></ul>
+<section id="vList" hidden><div class="row"><h1 id="who" style="margin-right:auto"></h1><button class="b go" id="add">Add a show</button></div><p id="total" class="d"></p><button class="b plain" id="rename" style="padding-left:0">Change your studio name</button><ul class="shows" id="shows"></ul>
 <div class="card"><h2>Getting paid</h2><p id="payP"></p><button class="b" id="pay"></button></div><p class="err" role="alert"></p>
 <div class="card" id="staff" hidden><h2>Waiting for review</h2><ul class="shows" id="queue"></ul><h2>Reports</h2><ul class="shows" id="reports"></ul></div>
 <form class="card" id="cutBox" hidden><h2>PrvtView's cut</h2><p id="cutS"></p><div class="two"><label>Percent of the ticket price<input id="cutP" type="number" min="0" max="50" step="0.01" inputmode="decimal" required></label><label>Plus, in dollars per ticket<input id="cutF" type="number" min="0" max="5" step="0.01" inputmode="decimal" required></label></div><p class="d" id="cutE"></p><button class="b" id="cutGo">Change the cut</button></form></section>
@@ -138,6 +138,7 @@ const home=async()=>{clearTimeout(poll);cur=null;dirty=false;await load();if(!st
  view('vList');rpc('am_staff').then(y=>{$('staff').hidden=$('cutBox').hidden=!y;if(y){review().catch(oops);cut().catch(oops)}},()=>{})};
 $('pay').onclick=act($('pay'),async()=>{const j=await fn('creator-onboarding',{});go(j.url)});
 $('add').onclick=()=>open(null);
+$('rename').onclick=act($('rename'),async()=>{const n=await ask('What should your studio be called? It shows on the marquee above every show.','Save',studio.studio_name);if(!n||n===studio.studio_name)return;const g=await api('/rest/v1/creators?id=eq.'+studio.id,{method:'PATCH',back:true,body:{studio_name:n.slice(0,80)}});if(!g||!g[0])throw new Error("That name didn't save. Try again.");studio.studio_name=$('who').textContent=g[0].studio_name;say('Saved')});
 $('back').onclick=async()=>{if(await leave())home().catch(oops)};
 const leave=async()=>!(sending||dirty)||await ask(sending?'Your film is still uploading. Leave and stop it?':'You have changes you haven\'t saved. Leave anyway?','Leave')&&(stop(),true);
 addEventListener('beforeunload',e=>{if(sending||dirty)e.preventDefault()});
