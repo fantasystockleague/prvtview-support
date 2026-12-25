@@ -433,7 +433,7 @@ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT
  const d={ArrowLeft:.35,ArrowRight:-.35}[e.key];if(d&&mode!=='box')tY=Math.max(-1.7,Math.min(1.7,tY+d))});
 addEventListener('keyup',h0);addEventListener('blur',h0);
 $('auto').onclick=()=>{auto=auto?0:9.5;hold=false};$('skip').onclick=()=>{s=len;sit()};
-const zoomText=()=>$('zoom').textContent=tZoom?'Show the room':innerWidth<=innerHeight*1.05?'Whole picture':'Fill my view';addEventListener('resize',zoomText);zoomText();
+const zoomText=()=>{const up=innerWidth<=innerHeight*1.05;$('zoom').textContent=tZoom?(up?'Closer view':'Show the room'):up?'Whole picture':'Fill my view'};addEventListener('resize',zoomText);zoomText();
 $('zoom').onclick=()=>{tZoom=tZoom?0:1;tY=tP=0;zoomText();wake()};
 $('clap').onclick=()=>{applause();wake();toast('The house applauds')};
 $('pause').onclick=()=>{if(ended){ended=paused=false;playT=0;try{video.currentTime=0}catch(e){}$('back').hidden=false}else{paused=!paused;if(paused)video.pause()}$('pause').textContent=paused?'Play':'Pause';wake()};
