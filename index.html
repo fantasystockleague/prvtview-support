@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrvtView</title>
+<meta name="description" content="PrvtView is a digital theater where independent creators premiere their work.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ea,#04191c);--ink:light-dark(#0f0d0e,#fff4dc);--soft:light-dark(#4d463d,#cfe3df);--line:light-dark(#e2d3b4,#1d5f63)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#08393d;border-bottom:4px solid #d2232f}
+header div,main,footer div{max-width:760px;margin:auto;padding:0 20px}
+header div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:12px}
+header img{display:block;width:124px;height:auto;margin-right:auto}
+header a{color:#fff4dc;font-weight:600;padding:10px 0}
+main{padding-block:36px 64px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(36px,7vw,52px);margin:0 0 10px}h2{font-size:25px;margin:38px 0 6px}
+p,li{max-width:66ch}ul{padding-left:22px}li{margin:6px 0}a{color:inherit}
+.d{color:var(--soft)}.note{border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+:focus-visible{outline:3px solid #d2232f;outline-offset:3px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer div{padding-block:20px}
+</style>
+</head>
+<body>
+<header><div><a href="./" aria-label="PrvtView home" style="margin-right:auto;padding:0"><img src="logo.svg" alt="PrvtView" width="124" height="58"></a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div></header>
+<style>.hero{background:#04191c url(entrance.jpg) center top/cover;min-height:min(56vw,480px)}.go{display:inline-block;margin:10px 10px 0 0;padding:12px 22px;border-radius:12px;background:#d2232f;color:#fff;font-weight:700;text-decoration:none}.go+.go{background:#0d4a4f}</style>
+<div class="hero" role="img" aria-label="A red carpet leading to a theater under a lit marquee"></div>
+<main>
+<h1>A theater for independent work</h1>
+<p>PrvtView is a digital theater. Creators rent a room for a film, show or performance and sell the seats. You pick yours, walk the red carpet and sit down in front of the big screen.</p>
+<p>It's being built now for phones and TVs, and it isn't open yet.</p>
+<p><a class="go" href="mailto:prvtviewapp@gmail.com?subject=I%20have%20something%20to%20premiere">Premiere your work</a><a class="go" href="support.html">Get help</a></p>
+</main>
+<footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
+</body>
+</html>
