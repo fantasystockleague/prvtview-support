@@ -103,7 +103,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:16px 0}dd{mar
 <div class="list" id="list"></div>
 </dialog>
 <dialog class="sheet" id="dExit" aria-labelledby="exH">
-<div class="top"><div><h2 id="exH">Thanks for coming</h2><p id="exP"></p></div></div>
+<div class="top"><div><h2 id="exH" tabindex="-1" autofocus style="outline:0">Thanks for coming</h2><p id="exP"></p></div></div>
 <img id="stubPic" alt="" style="display:block;width:100%;border-radius:14px"><p style="margin:8px 0 16px;color:#d3c8b4;font-size:14px">Your ticket stub. Press and hold, or right-click, to save the picture.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px"><button data-tip="$3">Tip $3</button><button data-tip="$5">Tip $5</button><button data-tip="$10">Tip $10</button><button data-tip="signed poster">Signed poster, $15</button></div>
 <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="again">Back to the show</button><button id="out">Out to the street</button></div>
@@ -206,7 +206,9 @@ let mine={...DEF};try{mine={...mine,...JSON.parse(localStorage.getItem('prvtview
 if(!THEMES[mine.theme])mine.theme='flagship';
 ROOMS[0]=mine;let room=mine;
 const save=()=>{try{localStorage.setItem('prvtview.room',JSON.stringify(mine))}catch(e){}};
-let rate={p:10,f:49};const upper=t=>t.toUpperCase().replace(/\bPRVTVIEW\b/g,'PrvtView');const fee=r=>r.price?(Math.round(r.price*rate.p)+rate.f)/100:0;
+let rate={p:10,f:49};/* a tall sheet always opens at its top */
+const openSheet=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){openSheet.call(this);this.scrollTop=0};
+const upper=t=>t.toUpperCase().replace(/\bPRVTVIEW\b/g,'PrvtView');const fee=r=>r.price?(Math.round(r.price*rate.p)+rate.f)/100:0;
 
 /* the film file is kept in this browser only */
 const idb=f=>new Promise((ok,no)=>{const q=indexedDB.open('prvtview',1);q.onupgradeneeded=()=>q.result.createObjectStore('film');q.onerror=()=>no(q.error);q.onsuccess=()=>{const s=q.result.transaction('film','readwrite').objectStore('film'),r=f(s);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}});
@@ -408,7 +410,7 @@ const sit=()=>{if(mode==='seat')return;s=len;if(room.live){liveSit();return}v=au
  go('seat');chime();if(pos)toast('Picking up where you left off');wake();$('zoom').focus({preventScroll:true})};
 const chime=()=>{if(A&&on)[79,76,72].forEach((m,i)=>{const o=A.createOscillator(),e=A.createGain(),t=A.currentTime+.2+i*.42;o.frequency.value=hz(m);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.22,t+.02);e.gain.exponentialRampToValueAtTime(.0008,t+1.6);o.connect(e).connect(out);o.start(t);o.stop(t+1.7)})};
 const wake=()=>{$('seat').classList.remove('quiet');quietT=performance.now()+5000};
-const street=()=>{if(room.live)liveOut();else if(room.window==='Live only'){delete tix[ROOMS.indexOf(room)];saveTix()}video.pause();s=0;v=auto=0;show='idle';zoom=tZoom=0;tY=tP=0;lastP='';$('zoom').textContent='Fill my view';(room.live?liveLabels:labels)();go('box')};
+const street=()=>{if(room.live)liveOut();else if(room.window==='Live only'){delete tix[ROOMS.indexOf(room)];saveTix()}video.pause();s=0;v=auto=0;show='idle';zoom=tZoom=0;tY=tP=0;lastP='';zoomText();(room.live?liveLabels:labels)();go('box')};
 let tix={};try{tix=JSON.parse(localStorage.getItem('prvtview.tix')||'{}')||{}}catch(e){}
 const saveTix=()=>{if(room.live){try{const k=room.ticket;if(k)localStorage.setItem('prvtview.pos.'+k.id,k.pos||0)}catch(e){}return}try{localStorage.setItem('prvtview.tix',JSON.stringify(tix))}catch(e){}};
 const tixNow=()=>{if(room.live){const k=room.ticket;return k&&!(k.end&&Date.now()>k.end)?k:undefined}const i=ROOMS.indexOf(room),k=tix[i];if(k&&k.end&&Date.now()>k.end){delete tix[i];saveTix();return}return k&&k.code?k:undefined};
@@ -431,7 +433,8 @@ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT
  const d={ArrowLeft:.35,ArrowRight:-.35}[e.key];if(d&&mode!=='box')tY=Math.max(-1.7,Math.min(1.7,tY+d))});
 addEventListener('keyup',h0);addEventListener('blur',h0);
 $('auto').onclick=()=>{auto=auto?0:9.5;hold=false};$('skip').onclick=()=>{s=len;sit()};
-$('zoom').onclick=()=>{tZoom=tZoom?0:1;tY=tP=0;$('zoom').textContent=tZoom?'Show the room':'Fill my view';wake()};
+const zoomText=()=>$('zoom').textContent=tZoom?'Show the room':innerWidth<=innerHeight*1.05?'Whole picture':'Fill my view';addEventListener('resize',zoomText);zoomText();
+$('zoom').onclick=()=>{tZoom=tZoom?0:1;tY=tP=0;zoomText();wake()};
 $('clap').onclick=()=>{applause();wake();toast('The house applauds')};
 $('pause').onclick=()=>{if(ended){ended=paused=false;playT=0;try{video.currentTime=0}catch(e){}$('back').hidden=false}else{paused=!paused;if(paused)video.pause()}$('pause').textContent=paused?'Play':'Pause';wake()};
 $('back').onclick=()=>{playT=Math.max(5,playT-10);if(mineOn())video.currentTime=Math.max(0,video.currentTime-10);wake()};
@@ -439,7 +442,7 @@ $('cc').onclick=()=>{ccOn=!ccOn;$('cc').setAttribute('aria-pressed',ccOn);wake()
 $('qa').onclick=()=>{const q=show!=='qa';show=q?'qa':'film';showT=performance.now();$('qa').textContent=q?'Back to film':'Start Q&A';if(q)video.pause();wake()};
 $('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():(d.documentElement.requestFullscreen?d.documentElement.requestFullscreen():Promise.reject())).catch(()=>toast('Full screen isn\'t available in this view.'))};
 const stubPic=()=>{const c=cv(1000,400),g=c.getContext('2d'),t=THEMES[room.theme];g.fillStyle='#fff4dc';g.fillRect(0,0,1000,400);g.fillStyle='#14110e';g.fillRect(0,0,1000,58);g.fillRect(0,342,1000,58);g.fillStyle='#c49a4c';g.fillRect(0,58,1000,4);g.fillRect(0,338,1000,4);for(let i=0;i<25;i++)[29,371].forEach(y=>{g.fillStyle='#ffe3a0';g.shadowColor='#ffd27a';g.shadowBlur=14;g.beginPath();g.arc(20+i*40,y,9,0,7);g.fill()});g.shadowBlur=0;
- g.fillStyle=t.carpet;g.fillRect(740,58,260,284);g.fillStyle='#14110e';for(let y=66;y<342;y+=18)g.fillRect(738,y,4,9);g.textBaseline='middle';g.textAlign='left';g.fillStyle='#0f0d0e';const n=upper(room.title);fit(g,n,650,110);g.fillText(n,44,150);g.font='600 28px Archivo, sans-serif';g.fillText(room.by,44,232);g.fillText(new Date().toLocaleDateString('en-US',{dateStyle:'long'})+'   '+ticket,44,284);g.textAlign='center';g.fillStyle=room.theme==='gala'?'#0f0d0e':'#fff';F(g,96);g.fillText('ONE',870,218);F(g,30);g.fillText('ADMIT',870,125);g.fillText('PRVTVIEW',870,302);$('stubPic').src=c.toDataURL('image/png');$('stubPic').alt='Ticket stub for '+room.title};
+ g.fillStyle=t.carpet;g.fillRect(740,58,260,284);g.fillStyle='#14110e';for(let y=66;y<342;y+=18)g.fillRect(738,y,4,9);g.textBaseline='middle';g.textAlign='left';g.fillStyle='#0f0d0e';const n=upper(room.title);fit(g,n,650,110);g.fillText(n,44,150);g.font='600 28px Archivo, sans-serif';g.fillText(room.by,44,232);g.fillText(new Date().toLocaleDateString('en-US',{dateStyle:'long'})+'   '+ticket,44,284);g.textAlign='center';g.fillStyle=room.theme==='gala'?'#0f0d0e':'#fff';F(g,96);g.fillText('ONE',870,218);F(g,30);g.fillText('ADMIT',870,125);g.fillText('PrvtView',870,302);$('stubPic').src=c.toDataURL('image/png');$('stubPic').alt='Ticket stub for '+room.title};
 let was=false;$('dExit').addEventListener('close',()=>{if(mode==='seat'){$('film')?.removeAttribute('hidden');paused=was;$('pause').textContent=ended?'Watch again':paused?'Play':'Pause';wake()}});
 $('leave').onclick=()=>{if(room.live)$('film')?.setAttribute('hidden','');was=paused;paused=true;video.pause();const k=tixNow();if(k){k.pos=ended?0:mineOn()?video.currentTime:Math.max(0,playT-5);saveTix()}stubPic();$('exP').textContent='Leave something for '+room.by+' on your way out.';$('dExit').showModal()};
 $('again').onclick=()=>$('dExit').close();$('out').onclick=()=>{street();$('dExit').close()};
