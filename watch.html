@@ -466,7 +466,9 @@ $('cineX').onclick=()=>{cineAuto=false;setCine(false);$('full').focus({preventSc
 document.addEventListener('fullscreenchange',()=>{if(cine&&!document.fullscreenElement){cineAuto=false;setCine(false)}});
 /* Mux's player reports play, pause and the end with the open player.js messages */
 addEventListener('message',e=>{const f=$('film');if(!f||e.source!==f.contentWindow)return;let j;try{j=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(!j||j.context!=='player.js')return;
- if(j.event==='ready')['play','pause','ended'].forEach(v=>f.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:'addEventListener',value:v,listener:'pv-'+v}),'*'));
+ if(j.event==='ready'){['play','pause','ended'].forEach(v=>f.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:'addEventListener',value:v,listener:'pv-'+v}),'*'));
+  /* the guest already chose to sit down, so don't make them press Play. If a browser says no, the player's own Play button is there */
+  if(!f.hidden)f.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:'play'}),'*')}
  if(j.event==='play'){$('cineX').classList.remove('held');if(cineAuto&&!cine&&!f.hidden)setCine(true)}
  if(j.event==='pause')$('cineX').classList.add('held');
  if(j.event==='ended'){cineAuto=true;setCine(false);toast('That\'s the end. Give them a hand.')}});
