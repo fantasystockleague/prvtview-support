@@ -36,6 +36,8 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:#a87a
 .b{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:#2b2620;color:#f8f0e0;font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}
 .b.go{background:#dcb96b;color:#14110e}.b:disabled{opacity:.55;cursor:default}.b.plain{background:none;color:inherit;text-decoration:underline;padding-inline:4px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+dialog .row .b{flex:1 1 40%}
+@media(max-width:640px){form>.b,.row>.b:not(#add){width:100%;flex:1 1 40%}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px;align-items:end}
 .card{border-top:1px solid var(--line);padding:26px 0}.card>h2{margin:0 0 4px}
 .shows{list-style:none;padding:0;margin:22px 0}.shows li{max-width:none;margin:0;border-top:1px solid var(--line)}

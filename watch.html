@@ -27,11 +27,11 @@ canvas#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;curs
 <canvas id="view" aria-label="First-person view of the theater"></canvas>
 
 <style>
-header{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px;pointer-events:none;z-index:3}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px;pointer-events:none;z-index:3}
 header>*{pointer-events:auto}
 header svg{width:52px;height:52px;flex:none}
 header span{flex:1}
-header button{padding:0 14px;background:rgba(12,10,8,.8)}
+header button{padding:0 14px;white-space:nowrap;background:rgba(12,10,8,.8)}
 </style>
 <header><svg width="52" height="52" viewBox="0 0 440 440" role="img" aria-label="PrvtView"><defs>
 <linearGradient id="lgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4239" stop-opacity="1"></stop><stop offset="0.45" stop-color="#1d1915" stop-opacity="1"></stop><stop offset="1" stop-color="#080706" stop-opacity="1"></stop></linearGradient>
@@ -61,16 +61,21 @@ header button{padding:0 14px;background:rgba(12,10,8,.8)}
 .walk>*{pointer-events:auto}
 .walk p{margin:0;padding:6px 14px;border-radius:99px;background:rgba(12,10,8,.8);font-weight:600;text-align:center}
 .walk div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#step{min-width:190px;min-height:60px;font-size:18px;user-select:none;-webkit-user-select:none;touch-action:none}
+#auto{min-width:min(340px,82vw);min-height:78px;border-radius:20px;font-size:24px;animation:invite 2.4s ease-in-out infinite}
+#auto.on,#skip{min-width:200px}
+#auto.on{min-height:46px;border-radius:12px;font-size:inherit;background:rgba(43,38,32,.9);color:var(--ivory);animation:none}
+#skip{background:rgba(12,10,8,.7)}
+.walking header button{visibility:hidden}
+@keyframes invite{50%{box-shadow:0 0 0 7px rgba(255,214,130,.22),0 0 46px 10px rgba(255,200,100,.6)}}
 </style>
 <section class="walk" id="walk" hidden>
 <p id="place" aria-live="polite"></p>
-<div><button class="go" id="step">Hold to walk</button><button id="auto">Walk me in</button><button id="skip">Skip to the show</button></div>
+<button class="go" id="auto">Walk me in</button><button id="skip">Skip to the show</button>
 </section>
 
 <style>
 .seat{position:fixed;inset:auto 0 0;z-index:2;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;transition:opacity .4s}
-@media(max-width:640px){.seat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px}.seat p{grid-column:1/-1;text-align:center;padding:7px}.seat button{padding:2px 4px;font-size:13px;line-height:1.2}}
+@media(max-width:640px){.seat{display:grid;grid-template-columns:repeat(4,minmax(min-content,1fr));gap:7px;padding:10px}.seat.few{grid-template-columns:repeat(2,minmax(0,1fr))}.seat p{grid-column:1/-1;text-align:center;padding:7px}.seat button{padding:2px 6px;font-size:13px;line-height:1.2}.seat.few button{font-size:15px}.bar .a{width:100%}.bar .a button{flex:1 1 40%}#buy{flex-basis:100%!important}header button{padding:0 10px}}
 .seat.quiet{opacity:0}.seat.quiet:focus-within{opacity:1}
 .seat p{margin:0;padding:10px 14px;border-radius:12px;background:rgba(12,10,8,.84);font-size:14px;font-weight:600}
 .seat button{background:rgba(43,38,32,.95);padding:0 15px}.seat button[aria-pressed=true]{background:var(--ivory);color:var(--ink)}
@@ -80,15 +85,25 @@ header button{padding:0 14px;background:rgba(12,10,8,.8)}
 </section>
 
 <style>
+.cine header,.cine .seat{display:none}
+#cineX{position:fixed;left:10px;top:10px;z-index:5;width:46px;padding:0;border-radius:50%;background:rgba(12,10,8,.72);opacity:.45;font-size:24px;line-height:1}
+#cineX.held,#cineX:hover,#cineX:focus-visible{opacity:1}
+</style>
+<button id="cineX" aria-label="Exit full screen" hidden>&times;</button>
+
+<style>
 dialog{border:0;padding:0;color:var(--ivory);background:var(--teal);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(4,3,2,.74)}
 .sheet{margin:auto;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:20px;padding:22px}
 .sheet h2{font-size:32px;margin-bottom:4px}
 .top{display:flex;align-items:start;gap:12px}.top>div{flex:1}.top p{margin:0 0 14px;color:#d3c8b4}
 .top button{padding:0 14px}
-dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:16px 0}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:16px 0;align-items:baseline}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .sum{font-weight:700;font-size:19px}
 .wide{width:100%}
+/* buttons in a pop-up share the width evenly, and an odd one out takes a whole row */
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.btns button{padding:4px 10px}.btns>:last-child:nth-child(odd){grid-column:1/-1}
+.sheet p{overflow-wrap:anywhere}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .list button{height:auto;padding:0 0 12px;overflow:hidden;text-align:left;display:block;line-height:1.3}
 .list canvas{display:block;width:100%;aspect-ratio:2/3;margin-bottom:10px}
@@ -106,8 +121,8 @@ dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:16px 0}dd{mar
 <dialog class="sheet" id="dExit" aria-labelledby="exH">
 <div class="top"><div><h2 id="exH" tabindex="-1" autofocus style="outline:0">Thanks for coming</h2><p id="exP"></p></div></div>
 <img id="stubPic" alt="" style="display:block;width:100%;border-radius:14px"><p style="margin:8px 0 16px;color:#d3c8b4;font-size:14px">Your ticket stub. Press and hold, or right-click, to save the picture.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px"><button data-tip="$3">Tip $3</button><button data-tip="$5">Tip $5</button><button data-tip="$10">Tip $10</button><button data-tip="signed poster">Signed poster, $15</button></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="again">Back to the show</button><button id="out">Out to the street</button></div>
+<div class="btns" id="tips" style="margin-bottom:18px"><button data-tip="$3">Tip $3</button><button data-tip="$5">Tip $5</button><button data-tip="$10">Tip $10</button><button data-tip="signed poster">Signed poster, $15</button></div>
+<div class="btns"><button class="go" id="again">Back to the show</button><button id="out">Out to the street</button></div>
 </dialog>
 
 <style>
@@ -123,19 +138,19 @@ dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:16px 0}dd{mar
 <div class="top"><div><h2 id="acH">Sign in</h2><p id="acP">We'll email you a code. No password needed.</p></div><button data-close>Close</button></div>
 <form id="fEmail"><label>Email<input class="in" id="aEmail" type="email" autocomplete="email" required></label><button class="go wide">Email me a code</button>
 <p class="sm">By continuing you confirm you're 13 or older and agree to our <a id="lnkPriv" href="#" style="color:inherit">privacy policy</a>.</p></form>
-<form id="fCode" hidden><label>Code from your email<input class="in" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label><button class="go wide">Sign in</button><button type="button" class="plain" id="aBack">Use a different email</button></form>
+<form id="fCode" hidden><label>Code from your email<input class="in" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label><button class="go wide">Sign in</button><button type="button" class="plain wide" id="aBack" style="margin-top:6px">Use a different email</button></form>
 <div id="aIn" hidden><h3 style="font-size:21px;margin-bottom:8px">Your tickets</h3><ul id="mine"></ul>
 <h3 style="font-size:21px;margin:18px 0 8px">Watch on your TV</h3><p class="sm">Open PrvtView on your TV and type the code it shows. Only use a code from a TV you're looking at.</p>
-<form id="fTv" style="display:flex;gap:10px;align-items:end;margin-bottom:18px"><label style="flex:1;margin:0">Code on your TV<input class="in" id="aTv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" required></label><button class="go">Sign in my TV</button></form>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><button id="aOut">Sign out</button><button id="aHelp">Get help</button><button id="aDel">Delete my account</button></div>
-<form id="fDel" hidden style="margin-top:18px"><label>This removes your profile and tickets for good. Type delete to confirm.<input class="in" id="aConf" autocomplete="off" autocapitalize="none" required></label><button class="go">Delete my account</button></form></div>
+<form id="fTv" style="margin-bottom:10px"><label style="margin-bottom:10px">Code on your TV<input class="in" id="aTv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" required></label><button class="go wide">Sign in my TV</button></form>
+<div class="btns"><button id="aOut">Sign out</button><button id="aHelp">Get help</button><button id="aDel">Delete my account</button></div>
+<form id="fDel" hidden style="margin-top:18px"><label>This removes your profile and tickets for good. Type delete to confirm.<input class="in" id="aConf" autocomplete="off" autocapitalize="none" required></label><button class="go wide">Delete my account</button></form></div>
 <p class="err" id="aErr" role="alert"></p>
 </dialog>
 <dialog class="sheet" id="dReport" aria-labelledby="rpH">
 <div class="top"><div><h2 id="rpH">Report this room</h2><p>We look at every report.</p></div><button data-close>Close</button></div>
 <form id="fRep"><label>What's wrong?<select class="in" id="rWhy"><option value="copyright">It's someone else's work</option><option value="sexual">Sexual content</option><option value="violence">Violence or harm</option><option value="hate">Hate or harassment</option><option value="fraud">Scam or misleading</option><option value="other">Something else</option></select></label>
 <label>Details (optional)<input class="in" id="rMore" maxlength="2000"></label>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go">Send report</button><button type="button" id="rBlock">Hide everything from this creator</button></div></form><p class="err" id="rErr" role="alert"></p>
+<div style="display:grid;gap:10px"><button class="go">Send report</button><button type="button" id="rBlock">Hide everything from this creator</button></div></form><p class="err" id="rErr" role="alert"></p>
 </dialog>
 <style>
 #studio{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;width:min(440px,100vw);overflow:auto;padding:20px;z-index:5}
@@ -207,8 +222,8 @@ let mine={...DEF};try{mine={...mine,...JSON.parse(localStorage.getItem('prvtview
 if(!THEMES[mine.theme])mine.theme='flagship';
 ROOMS[0]=mine;let room=mine;
 const save=()=>{try{localStorage.setItem('prvtview.room',JSON.stringify(mine))}catch(e){}};
-let rate={p:3,f:84};/* a tall sheet always opens at its top */
-const openSheet=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){openSheet.call(this);this.scrollTop=0};
+let rate={p:3,f:84};/* a sheet opens at its top with its title read out, and no button looking chosen */
+const openSheet=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){openSheet.call(this);const h=this.querySelector('h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus()}this.scrollTop=0};
 const upper=t=>t.toUpperCase().replace(/\bPRVTVIEW\b/g,'PrvtView');const fee=r=>r.price?(Math.round(r.price*rate.p)+rate.f)/100:0;
 
 /* the film file is kept in this browser only */
@@ -381,7 +396,7 @@ const applause=()=>{if(!A)return;const l=3.4,b=A.createBuffer(2,A.sampleRate*l,A
 const col=new T.Color(),hot=new T.Color('#ffedc0'),dim=new T.Color('#c9812e'),ribC=new T.Color();
 let last=performance.now(),tick=0,quietT=0;
 const frame=now=>{const gap=Math.min(.5,(now-last)/1000),dt=Math.min(.05,gap);last=now;tick++;
- if(mode==='walk'){const want=auto||(hold?6.2:0);v+=(want-v)*Math.min(1,dt*4);s=Math.min(len,s+v*dt);step+=v*dt*.42;
+ if(mode==='walk'){const want=auto||(hold?5.2:0);v+=(want-v)*Math.min(1,dt*4);s=Math.min(len,s+v*dt);step+=v*dt*.42;
   const p=places.filter(a=>s>=a[0]).pop()[1];if(p!==lastP){lastP=p;$('place').textContent=p}if(s>=len-.02)sit()}
  yaw+=(tY-yaw)*Math.min(1,dt*7);pit+=(tP-pit)*Math.min(1,dt*7);if(!drag){tY*=1-Math.min(1,dt*(mode==='walk'?1.6:.0));tP*=1-Math.min(1,dt*(mode==='walk'?1.6:0))}
  zoom+=(tZoom-zoom)*Math.min(1,dt*3);house+=((mode==='seat'?(ended?.75:show==='qa'?.4:.07):1)-house)*Math.min(1,dt*.9);
@@ -403,7 +418,7 @@ const size=()=>{const b=mode==='box'?$('box').offsetHeight:0,w=innerWidth,h=Math
 addEventListener('resize',size);
 
 /* ---------- moving between places ---------- */
-const go=m=>{mode=m;$('box').hidden=m!=='box';$('walk').hidden=m!=='walk';$('seat').hidden=m!=='seat';size()};
+const go=m=>{mode=m;document.body.classList.toggle('walking',m==='walk');$('box').hidden=m!=='box';$('walk').hidden=m!=='walk';$('seat').hidden=m!=='seat';size()};
 const sit=()=>{if(mode==='seat')return;s=len;if(room.live){liveSit();return}v=auto=0;hold=false;tY=tP=0;const live=room.window==='Live only',k=tixNow(),h={'48 hours':48,'7 days':168,'30 days':720}[room.window];
  if(k&&!k.start){k.start=Date.now();k.end=h?k.start+h*36e5:0;saveTix()}
  show='film';ended=paused=false;const pos=!live&&k&&k.pos>10?k.pos:0;playT=pos?5+pos:0;if(mineOn()){try{video.currentTime=pos}catch(e){}video.muted=!on}
@@ -419,21 +434,22 @@ const left=k=>{if(!k||!k.start)return 'Yours for '+room.window+' once it starts'
 const start=()=>{const k=tixNow();const r=8,c=5; /* everyone gets the best view in the house */mkPath(r,centre[c]);
  /* clear anyone from the visitor's seat and the one directly ahead */
  const o=new T.Object3D();o.scale.setScalar(0);o.updateMatrix();if(room.live)liveCrowd();else heads.forEach((h,i)=>{const f=h[5]===r||((h[5]===r-1||h[5]===r+1||h[5]===r-2)&&Math.abs(h[0]-centre[c])<1.3);if(f&&Math.abs(h[0]-centre[c])<1.6){headM.setMatrixAt(i,o.matrix);bodyM.setMatrixAt(i,o.matrix)}});headM.instanceMatrix.needsUpdate=bodyM.instanceMatrix.needsUpdate=true;
- s=0;lastP='';show='idle';ticket=k.code;sound();go('walk');$('step').focus({preventScroll:true})};
+ s=0;lastP='';show='idle';ticket=k.code;sound();auto=0;autoText();go('walk');$('auto').focus({preventScroll:true})};
 
 /* ---------- controls ---------- */
 let drag=null;const view=$('view');
 view.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:tY,b:tP,t:e.pointerType};try{view.setPointerCapture(e.pointerId)}catch(_){}wake()};
 view.onpointermove=e=>{if(mode==='seat')wake();if(!drag)return;const k=.0042;tY=Math.max(-1.7,Math.min(1.7,drag.a+(e.clientX-drag.x)*k));const dy=e.clientY-drag.y;
- if(mode==='walk'&&drag.t==='touch'&&Math.abs(dy)>Math.abs(e.clientX-drag.x)){if(e.movementY<0||dy<0)v=Math.min(9,v+Math.max(0,drag.y-e.clientY)*.012)}else tP=Math.max(-.7,Math.min(.8,drag.b+dy*k))};
+ if(mode==='walk'&&drag.t==='touch'&&Math.abs(dy)>Math.abs(e.clientX-drag.x)){if(e.movementY<0||dy<0)v=Math.min(6.5,v+Math.max(0,drag.y-e.clientY)*.012)}else tP=Math.max(-.7,Math.min(.8,drag.b+dy*k))};
 view.onpointerup=view.onpointercancel=()=>drag=null;
-addEventListener('wheel',e=>{if(mode==='walk'&&!document.querySelector('dialog[open]'))v=Math.min(10,Math.max(0,v+Math.abs(e.deltaY)*.02))},{passive:true});
-const h1=()=>{hold=true;auto=0},h0=()=>hold=false,sb=$('step');sb.onpointerdown=h1;sb.onpointerup=sb.onpointerleave=sb.onpointercancel=h0;sb.oncontextmenu=e=>e.preventDefault();
+addEventListener('wheel',e=>{if(mode==='walk'&&!document.querySelector('dialog[open]'))v=Math.min(6.5,Math.max(0,v+Math.abs(e.deltaY)*.02))},{passive:true});
+/* one button walks you in. Swiping up, the scroll wheel and the up arrow still walk at your own pace */
+const h1=()=>{hold=true;auto=0;autoText()},h0=()=>hold=false,autoText=()=>{$('auto').textContent=auto?'Stop here':'Walk me in';$('auto').classList.toggle('on',!!auto)};
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT/.test(e.target.tagName))return;if(mode==='seat'){wake();if(e.key===' '&&e.target.tagName!=='BUTTON'&&!$('pause').hidden){$('pause').click();e.preventDefault()}if(e.key==='c'&&!$('cc').hidden)$('cc').click()}
- if(mode==='walk'&&(e.key==='ArrowUp'||e.key==='w'||((e.key===' '||e.key==='Enter')&&e.target===sb))){h1();e.preventDefault()}
+ if(mode==='walk'&&(e.key==='ArrowUp'||e.key==='w')){h1();e.preventDefault()}
  const d={ArrowLeft:.35,ArrowRight:-.35}[e.key];if(d&&mode!=='box')tY=Math.max(-1.7,Math.min(1.7,tY+d))});
 addEventListener('keyup',h0);addEventListener('blur',h0);
-$('auto').onclick=()=>{auto=auto?0:9.5;hold=false};$('skip').onclick=()=>{s=len;sit()};
+$('auto').onclick=()=>{auto=auto?0:5.6;hold=false;autoText()};$('skip').onclick=()=>{s=len;sit()};
 const zoomText=()=>{const up=innerWidth<=innerHeight*1.05;$('zoom').textContent=tZoom?(up?'Closer view':'Show the room'):up?'Whole picture':'Fill my view'};addEventListener('resize',zoomText);zoomText();
 $('zoom').onclick=()=>{tZoom=tZoom?0:1;tY=tP=0;zoomText();wake()};
 $('clap').onclick=()=>{applause();wake();toast('The house applauds')};
@@ -441,11 +457,21 @@ $('pause').onclick=()=>{if(ended){ended=paused=false;playT=0;try{video.currentTi
 $('back').onclick=()=>{playT=Math.max(5,playT-10);if(mineOn())video.currentTime=Math.max(0,video.currentTime-10);wake()};
 $('cc').onclick=()=>{ccOn=!ccOn;$('cc').setAttribute('aria-pressed',ccOn);wake()};
 $('qa').onclick=()=>{const q=show!=='qa';show=q?'qa':'film';showT=performance.now();$('qa').textContent=q?'Back to film':'Start Q&A';if(q)video.pause();wake()};
-$('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():(d.documentElement.requestFullscreen?d.documentElement.requestFullscreen():Promise.reject())).catch(()=>toast('Full screen isn\'t available in this view.'))};
+/* a live film fills the screen by itself when it starts. On a phone held upright it lies sideways, the way other film apps do */
+let cine=false,cineAuto=true;const setCine=y=>{cine=y;document.body.classList.toggle('cine',y);$('cineX').hidden=!y;if(!y&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(mode==='seat'&&room.live)placeFilm();if(!y)wake()};
+$('cineX').onclick=()=>{cineAuto=false;setCine(false);$('full').focus({preventScroll:true})};
+document.addEventListener('fullscreenchange',()=>{if(cine&&!document.fullscreenElement){cineAuto=false;setCine(false)}});
+/* Mux's player reports play, pause and the end with the open player.js messages */
+addEventListener('message',e=>{const f=$('film');if(!f||e.source!==f.contentWindow)return;let j;try{j=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(!j||j.context!=='player.js')return;
+ if(j.event==='ready')['play','pause','ended'].forEach(v=>f.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:'addEventListener',value:v,listener:'pv-'+v}),'*'));
+ if(j.event==='play'){$('cineX').classList.remove('held');if(cineAuto&&!cine&&!f.hidden)setCine(true)}
+ if(j.event==='pause')$('cineX').classList.add('held');
+ if(j.event==='ended'){cineAuto=true;setCine(false);toast('That\'s the end. Give them a hand.')}});
+$('full').onclick=()=>{if(room.live){setCine(true);document.documentElement.requestFullscreen?.().catch(()=>{});return}const d=document;(d.fullscreenElement?d.exitFullscreen():(d.documentElement.requestFullscreen?d.documentElement.requestFullscreen():Promise.reject())).catch(()=>toast('Full screen isn\'t available in this view.'))};
 const stubPic=()=>{const c=cv(1000,400),g=c.getContext('2d'),t=THEMES[room.theme];g.fillStyle='#fff4dc';g.fillRect(0,0,1000,400);g.fillStyle='#14110e';g.fillRect(0,0,1000,58);g.fillRect(0,342,1000,58);g.fillStyle='#c49a4c';g.fillRect(0,58,1000,4);g.fillRect(0,338,1000,4);for(let i=0;i<25;i++)[29,371].forEach(y=>{g.fillStyle='#ffe3a0';g.shadowColor='#ffd27a';g.shadowBlur=14;g.beginPath();g.arc(20+i*40,y,9,0,7);g.fill()});g.shadowBlur=0;
  g.fillStyle=t.carpet;g.fillRect(740,58,260,284);g.fillStyle='#14110e';for(let y=66;y<342;y+=18)g.fillRect(738,y,4,9);g.textBaseline='middle';g.textAlign='left';g.fillStyle='#0f0d0e';const n=upper(room.title);fit(g,n,650,110);g.fillText(n,44,150);g.font='600 28px Archivo, sans-serif';g.fillText(room.by,44,232);g.fillText(new Date().toLocaleDateString('en-US',{dateStyle:'long'})+'   '+ticket,44,284);g.textAlign='center';g.fillStyle=room.theme==='gala'?'#0f0d0e':'#fff';F(g,96);g.fillText('ONE',870,218);F(g,30);g.fillText('ADMIT',870,125);g.fillText('PrvtView',870,302);$('stubPic').src=c.toDataURL('image/png');$('stubPic').alt='Ticket stub for '+room.title};
 let was=false;$('dExit').addEventListener('close',()=>{if(mode==='seat'){$('film')?.removeAttribute('hidden');paused=was;$('pause').textContent=ended?'Watch again':paused?'Play':'Pause';wake()}});
-$('leave').onclick=()=>{if(room.live)$('film')?.setAttribute('hidden','');was=paused;paused=true;video.pause();const k=tixNow();if(k){k.pos=ended?0:mineOn()?video.currentTime:Math.max(0,playT-5);saveTix()}stubPic();$('exP').textContent='Leave something for '+room.by+' on your way out.';$('dExit').showModal()};
+$('leave').onclick=()=>{if(cine){$('cineX').click();return}if(room.live)$('film')?.setAttribute('hidden','');was=paused;paused=true;video.pause();const k=tixNow();if(k){k.pos=ended?0:mineOn()?video.currentTime:Math.max(0,playT-5);saveTix()}stubPic();$('exP').textContent=room.live?'Your ticket still works until your time is up.':'Leave something for '+room.by+' on your way out.';$('dExit').showModal()};
 $('again').onclick=()=>$('dExit').close();$('out').onclick=()=>{street();$('dExit').close()};
 document.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>toast('Demo only: '+b.dataset.tip+' for '+room.by+'. Nothing was charged.'));
 $('sound').onclick=()=>{on=!on;sound();if(out)out.gain.setTargetAtTime(on?.8:0,A.currentTime,.05);video.muted=!on;$('sound').textContent=on?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',on)};
@@ -454,7 +480,7 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 
 /* ---------- box office ---------- */
 const labels=()=>{$('bTitle').textContent=room.title;$('bMeta').textContent=[room.by,room.format,room.window==='Live only'?'Live only':'Watch for '+room.window].join(' · ');const k=tixNow();$('direct').hidden=!k;if(k){$('buy').textContent='Walk the red carpet';if(k.start&&k.end)$('bMeta').textContent=room.by+' · '+left(k)}else $('buy').textContent=room.price?'Get a ticket, '+usd(room.price):'Get a free ticket'};
-const priceBox=()=>{const f=room.pass?fee(room):0;$('cPrice').textContent=usd(room.price);$('cFee').textContent=room.pass?usd(f):'Included';$('cTotal').textContent=usd(room.price+f)};
+const priceBox=()=>{const f=room.pass?fee(room):0;$('cPrice').textContent=usd(room.price);$('cFee').textContent=room.pass?usd(f):'Included';$('cTotal').textContent=room.price?usd(room.price+f):'Free';['cPrice','cFee'].forEach(i=>{$(i).hidden=$(i).previousElementSibling.hidden=!room.price})};
 $('buy').onclick=()=>{sound();if(tixNow()){start();return}if(room.live){liveBuy();return}$('tkP').textContent=room.title+', '+room.by;priceBox();$('enter').textContent='Get ticket and walk in';$('dTicket').showModal()};
 $('enter').onclick=()=>{if(room.live){livePay();return}tix[ROOMS.indexOf(room)]={code:'PV-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'7'),bought:Date.now(),pos:0};saveTix();$('dTicket').close();start()};
 $('direct').onclick=()=>{start();s=len;sit()};
@@ -505,13 +531,13 @@ const livePay=async()=>{const b=$('enter');b.disabled=true;try{const j=await api
 /* one figure per real ticket holder, up to the seats we draw */
 const liveCrowd=()=>{raw('/rest/v1/rpc/room_crowd',{body:{p_room:room.id}}).then(n=>{crowdN=Math.max(0,(+n||0)-1);fillCrowd()},()=>{});crowdN=0;fillCrowd()};
 const fillCrowd=()=>{const o=new T.Object3D(),put=(x,y,z,k)=>{o.position.set(x,y,z);o.scale.setScalar(k);o.updateMatrix()},spots=[];for(let r=0;r<NR;r++)for(let c=0;c<10;c++)if(!(r===8&&c===5)&&!(r>=5&&r<=9&&c>3&&c<7))spots.push([r,c]);spots.sort((a,b)=>(a[0]*37+a[1]*53)%101-(b[0]*37+b[1]*53)%101);heads.forEach((h,i)=>{const k=i<crowdN?spots[i]:null,x=k?centre[k[1]]:0,z=k?ROW(k[0]):0,y=fy(z);put(x,y+1.12,z+.05,k?1:0);headM.setMatrixAt(i,o.matrix);put(x,y+.76,z+.05,k?1:0);bodyM.setMatrixAt(i,o.matrix)});headM.instanceMatrix.needsUpdate=bodyM.instanceMatrix.needsUpdate=true};
-const liveOut=()=>{clearInterval(beat30);playing=null;$('film')?.remove();$('fmark')?.remove()};
-const liveSit=async()=>{const me=room,k=me.ticket;s=len;v=auto=0;hold=false;tY=tP=0;show='idle';ended=paused=false;['pause','back','cc','zoom','qa'].forEach(i=>$(i).hidden=true);$('report').hidden=false;$('stub').textContent='Getting your show ready';go('seat');wake();const id=crypto.randomUUID();playing=id;
+const liveOut=()=>{clearInterval(beat30);playing=null;$('film')?.remove();$('fmark')?.remove();setCine(false)};
+const liveSit=async()=>{const me=room,k=me.ticket;s=len;v=auto=0;hold=false;tY=tP=0;show='idle';ended=paused=false;['pause','back','cc','zoom','qa'].forEach(i=>$(i).hidden=true);$('seat').classList.add('few');$('report').hidden=$('full').hidden=false;cineAuto=true;$('stub').textContent='Getting your show ready';go('seat');wake();const id=crypto.randomUUID();playing=id;
  try{const j=await api('/functions/v1/playback',{body:{ticket_id:k.id,session_id:id,device:self.ReactNativeWebView?'app':'web'}});if(playing!==id||mode!=='seat')return;k.start=k.start||Date.now();k.end=j.expires_at?Date.parse(j.expires_at):0;$('stub').textContent=(k.end?left(k):me.window==='Live only'?'Live only':'Enjoy the show');chime();
   const f=document.createElement('iframe');f.id='film';f.title=me.title;f.allow="encrypted-media; autoplay; fullscreen 'none'; picture-in-picture 'none'";/* the player's own full screen and pop-out would leave the ticket code behind, so ours is the only one */f.src=j.embed;document.body.append(f);if(me.mark!==false){const m=document.createElement('div');m.id='fmark';m.textContent=j.mark;m.setAttribute('aria-hidden','true');document.body.append(m)}tZoom=1;
   beat30=setInterval(()=>api('/functions/v1/playback',{body:{ticket_id:k.id,session_id:id,still_watching:true}}).then(r=>{if(r&&r.ok===false&&playing===id){liveOut();street();toast(r.message||'Your ticket is playing on another screen, or your time is up.');liveLoad().catch(()=>{})}},()=>{}),30000)}
  catch(e){if(playing!==id)return;street();toast(e.message);if(e.code==='expired'||e.code==='no_ticket')liveLoad().catch(()=>{})}};
-const P1=new T.Vector3();const placeFilm=()=>{const f=$('film');if(!f)return;const W=innerWidth,H=innerHeight,pt=(x,y,z)=>{P1.set(x,y,z).project(C);return[(P1.x+1)/2*W,(1-P1.y)/2*H]},t=pt(0,SY+SH/2,SZ),b=pt(0,SY-SH/2,SZ),l=pt(-SW/2,SY,SZ+4.2),q=pt(SW/2,SY,SZ+4.2);f.style.cssText=`left:${Math.max(0,l[0])}px;top:${t[1]}px;width:${Math.min(W,q[0])-Math.max(0,l[0])}px;height:${b[1]-t[1]}px;visibility:${zoom>.97?'visible':'hidden'}`;const m=$('fmark');if(m){const k=Math.floor(performance.now()/9e3),R=f.getBoundingClientRect();m.style.left=R.x+R.width*(.06+(k*37%70)/100)+'px';m.style.top=R.y+R.height*(.1+(k*53%70)/100)+'px';m.style.visibility=f.hidden||zoom<=.97?'hidden':'visible'}};
+const P1=new T.Vector3();const placeFilm=()=>{const f=$('film');if(!f)return;const W=innerWidth,H=innerHeight,side=cine&&W<H&&W<=640,pt=(x,y,z)=>{P1.set(x,y,z).project(C);return[(P1.x+1)/2*W,(1-P1.y)/2*H]},t=pt(0,SY+SH/2,SZ),b=pt(0,SY-SH/2,SZ),l=pt(-SW/2,SY,SZ+4.2),q=pt(SW/2,SY,SZ+4.2);f.style.cssText=side?`left:0;top:0;width:${H}px;height:${W}px;transform-origin:0 0;transform:translateX(${W}px) rotate(90deg);z-index:4`:cine?'left:0;top:0;width:100%;height:100%;z-index:4':`left:${Math.max(0,l[0])}px;top:${t[1]}px;width:${Math.min(W,q[0])-Math.max(0,l[0])}px;height:${b[1]-t[1]}px;visibility:${zoom>.97?'visible':'hidden'}`;$('cineX').style.cssText=side?'left:auto;right:10px':'';const m=$('fmark');if(m){const k=Math.floor(performance.now()/9e3),R=f.getBoundingClientRect();m.style.left=R.x+R.width*(.06+(k*37%70)/100)+'px';m.style.top=R.y+R.height*(.1+(k*53%70)/100)+'px';m.style.zIndex=cine?5:'';m.style.transform=side?'rotate(90deg)':'';m.style.visibility=f.hidden||(!cine&&zoom<=.97)?'hidden':'visible'}};
 
 const acctErr=t=>$('aErr').textContent=t||'';
 const acctView=()=>{$('fEmail').hidden=!!ses;$('fCode').hidden=true;$('aIn').hidden=!ses;$('fDel').hidden=true;acctErr();if(!ses){$('acH').textContent='Sign in';$('acP').textContent="We'll email you a code. No password needed.";return}$('acH').textContent='Your account';$('acP').textContent=ses.user.email;
