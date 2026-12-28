@@ -483,7 +483,9 @@ const keep=()=>{try{ses?localStorage.setItem('prvtview.session',JSON.stringify(s
 const setSes=j=>{ses=j?{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Date.now()/1000+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}}:null;keep();$('openAcct').textContent=ses?'Account':'Sign in'};
 const raw=async(path,o={})=>{let res;try{res=await fetch(LV.url+path,{method:o.method||(o.body?'POST':'GET'),headers:{apikey:LV.key,'Content-Type':'application/json',...(o.token?{Authorization:'Bearer '+o.token}:{}),...(o.quiet?{Prefer:'return=minimal'}:{})},body:o.body&&JSON.stringify(o.body)})}catch(e){throw Object.assign(new Error('No connection. Check your internet and try again.'),{offline:true})}
  const j=await res.json().catch(()=>null);if(!res.ok)throw Object.assign(new Error((j&&(j.message||j.msg||j.error_description))||'Something went wrong. Try again in a minute.'),{status:res.status,code:j&&(j.code||j.error_code)});return j};
-let renewing;const token=async()=>{if(!ses)return;if(ses.expires_at*1000>Date.now()+6e4)return ses.access_token;
+let renewing;/* the studio and the theater share one sign-in, so use the newest one either page saved */
+const newest=()=>{try{const x=JSON.parse(localStorage.getItem('prvtview.session')||'null');if(x&&ses&&x.user.id===ses.user.id&&x.expires_at>ses.expires_at)ses=x}catch(e){}};
+const token=async()=>{newest();if(!ses)return;if(ses.expires_at*1000>Date.now()+6e4)return ses.access_token;
  renewing=renewing||raw('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:ses.refresh_token}}).then(setSes,e=>{if(!e.offline)setSes(null);throw e.offline?e:new Error('Please sign in again.')}).finally(()=>renewing=null);await renewing;return ses.access_token};
 const api=async(path,o={})=>raw(path,{...o,token:await token()});
 const ext=u=>self.ReactNativeWebView?self.ReactNativeWebView.postMessage(JSON.stringify({open:u})):location.assign(u);
