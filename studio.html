@@ -72,7 +72,7 @@ dialog{max-width:min(92vw,460px);border:0;border-radius:16px;padding:22px;backgr
 <form class="card" id="cutBox" hidden><h2>PrvtView's cut</h2><p id="cutS"></p><div class="two"><label>Percent of the ticket price<input id="cutP" type="number" min="0" max="50" step="0.01" inputmode="decimal" required></label><label>Plus, in dollars per ticket<input id="cutF" type="number" min="0" max="5" step="0.01" inputmode="decimal" required></label></div><p class="d" id="cutE"></p><button class="b" id="cutGo">Change the cut</button></form></section>
 
 <section id="vShow" hidden><button class="b plain" id="back" style="padding-left:0">All shows</button><h1 id="sT"></h1><p id="sS"></p>
-<div id="live" hidden><dl><dt>Tickets sold</dt><dd id="nT"></dd><dt>Started watching</dt><dd id="nW"></dd><dt>Refunded</dt><dd id="nR"></dd><dt class="s">You've earned</dt><dd class="s" id="nE"></dd></dl><form id="fPrice" style="margin:22px 0"><label style="max-width:260px">Ticket price in dollars<small>0 makes it free.</small><input id="price2" type="number" min="0" max="500" step="0.01" inputmode="decimal" required></label><p id="priceP" class="d"></p><button class="b" id="priceGo">Change price</button><p class="d">New buyers pay the new price right away. Tickets already sold don't change.</p></form><div class="row"><button class="b go" id="share">Copy invite link</button><button class="b" id="shut">Stop selling tickets</button></div><p class="d">When you stop selling, everyone who already has a ticket keeps the time they paid for.</p></div>
+<div id="live" hidden><dl><dt>Tickets sold</dt><dd id="nT"></dd><dt>Started watching</dt><dd id="nW"></dd><dt>Refunded or cancelled</dt><dd id="nR"></dd><dt class="s">You've earned</dt><dd class="s" id="nE"></dd></dl><form id="fPrice" style="margin:22px 0"><label style="max-width:260px">Ticket price in dollars<small>0 makes it free.</small><input id="price2" type="number" min="0" max="500" step="0.01" inputmode="decimal" required></label><p id="priceP" class="d"></p><button class="b" id="priceGo">Change price</button><p class="d">New buyers pay the new price right away. Tickets already sold don't change.</p></form><div class="row"><button class="b go" id="share">Copy invite link</button><button class="b" id="shut">Stop selling tickets</button></div><p class="d">When you stop selling, everyone who already has a ticket keeps the time they paid for.</p></div>
 <div id="edit">
 <form id="fShow" class="card"><h2>1. Your show</h2>
 <label>Title<input id="title" maxlength="80" required></label>
@@ -93,7 +93,7 @@ dialog{max-width:min(92vw,460px);border:0;border-radius:16px;padding:22px;backgr
 <div class="card" id="cSend"><h2>3. Open the doors</h2><p id="sendP"></p><ul id="missing"></ul><button class="b go" id="send">Send for review</button></div>
 </div><p class="err" role="alert"></p></section>
 <div id="say" role="status" hidden></div>
-<dialog id="dAsk" aria-labelledby="askT"><form method="dialog"><p id="askT"></p><textarea id="askI" rows="3" maxlength="500" aria-labelledby="askT"></textarea><div class="row"><button class="b go" value="yes" id="askY"></button><button class="b" value="no" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="dAsk" aria-labelledby="askT"><form method="dialog"><p id="askT"></p><textarea id="askI" rows="3" maxlength="500" aria-labelledby="askT"></textarea><div class="row"><button class="b go" value="yes" id="askY"></button><button class="b" value="no" formnovalidate>Go back</button></div></form></dialog>
 </main>
 <footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
 <script src="config.js"></script>
@@ -217,7 +217,7 @@ $('fFind').onsubmit=act(null,async()=>{const j=await fn('review-room',{find:$('f
 
 /* ---------- start ---------- */
 (async()=>{if(!S){view('vShut');return}try{const x=(await raw('/rest/v1/rpc/fee_rule',{body:{}}))[0];if(x){rate={p:+x.percent,f:x.fixed_cents};$('cutT').textContent=cutText()}}catch(e){}try{setSes(JSON.parse(localStorage.getItem('prvtview.session')||localStorage.getItem('prvtview.studio')||'null'))}catch(e){}if(S.session&&!ses)setSes(S.session);if(!ses){view('vIn');return}
- const q=new URLSearchParams(location.search);try{await home();if(q.has('payouts')){history.replaceState(null,'',location.pathname);if(!(pay&&pay.payouts_enabled))say('Stripe can take a minute to confirm. Refresh this page to check.')}}catch(e){if(e.status===401){setSes(null);view('vIn')}else{view('vIn');oops(e)}}})();
+ const q=new URLSearchParams(location.search);try{await home();if(q.has('payouts')){history.replaceState(null,'',location.pathname);for(let n=0;n<8&&ses&&pay&&pay.stripe_account_id&&!pay.payouts_enabled;n++){if(!n)say('Checking with Stripe');await new Promise(r=>setTimeout(r,5000));try{pay.payouts_enabled=(await fn('creator-onboarding',{check:true})).enabled}catch(e){}if(pay.payouts_enabled){if(!$('vList').hidden)await home();say('Payments are set up')}}}}catch(e){if(e.status===401){setSes(null);view('vIn')}else{view('vIn');oops(e)}}})();
 }
 </script>
 </body>

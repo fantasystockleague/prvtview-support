@@ -21,6 +21,7 @@ h1,h2{font-family:"Bodoni Moda", Didot, "Bodoni MT", "Times New Roman", serif;fo
 h1{font-size:clamp(36px,7vw,52px);margin:0 0 10px}h2{font-size:25px;margin:38px 0 6px}
 p,li{max-width:66ch}ul{padding-left:22px}li{margin:6px 0}a{color:inherit}
 .d{color:var(--soft)}.note{border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+.go{display:inline-block;background:#dfb968;color:#14110e;font-weight:700;text-decoration:none;border-radius:12px;padding:13px 22px;margin:8px 0}
 :focus-visible{outline:3px solid #b3862f;outline-offset:3px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer div{padding-block:20px}
 @media(max-width:480px){header div{flex-wrap:nowrap;gap:8px 16px}header img{width:104px}header a,header button{white-space:nowrap}}
@@ -32,8 +33,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer 
 <h1 id="h">Your ticket is on its way</h1>
 <p id="p">Go back to the PrvtView app. Your ticket will be there in a few seconds.</p>
 <p>Something wrong? Write to <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a>.</p>
-<script>if(location.search.includes('cancelled')){document.getElementById('h').textContent='No ticket this time';document.getElementById('p').textContent='You left checkout before paying, so nothing was charged. Go back to the PrvtView app whenever you like.'}
-try{if(localStorage.getItem('prvtview.session')){const a=document.createElement('a');a.href='watch.html';a.textContent='Go to the theater';const q=document.createElement('p');q.append(a);document.getElementById('p').after(q)}}catch(e){}</script>
+<script>{const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),no=q.has('cancelled'),id=q.get('room')||'';
+if(no){$('h').textContent='No ticket this time';$('p').textContent='You left checkout before paying, so nothing was charged. Go back to the PrvtView app whenever you like.'}
+try{if(localStorage.getItem('prvtview.session')){const a=document.createElement('a'),w=document.createElement('p');a.href='watch.html'+(/^[0-9a-f-]{36}$/.test(id)?'?room='+id:'');a.className='go';a.textContent=no?'Back to the theater':'Go to the theater';
+$('p').textContent=no?'You left checkout before paying, so nothing was charged.':'Thanks for your payment. Your seat will be ready in a few seconds.';w.append(a);$('p').after(w)}}catch(e){}}</script>
 </main>
 <footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
 </body>
