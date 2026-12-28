@@ -207,7 +207,7 @@ let mine={...DEF};try{mine={...mine,...JSON.parse(localStorage.getItem('prvtview
 if(!THEMES[mine.theme])mine.theme='flagship';
 ROOMS[0]=mine;let room=mine;
 const save=()=>{try{localStorage.setItem('prvtview.room',JSON.stringify(mine))}catch(e){}};
-let rate={p:10,f:49};/* a tall sheet always opens at its top */
+let rate={p:3,f:84};/* a tall sheet always opens at its top */
 const openSheet=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){openSheet.call(this);this.scrollTop=0};
 const upper=t=>t.toUpperCase().replace(/\bPRVTVIEW\b/g,'PrvtView');const fee=r=>r.price?(Math.round(r.price*rate.p)+rate.f)/100:0;
 

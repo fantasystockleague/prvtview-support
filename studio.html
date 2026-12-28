@@ -59,7 +59,7 @@ dialog{max-width:min(92vw,460px);border:0;border-radius:16px;padding:22px;backgr
 <section id="vWait"><p>Opening your studio.</p></section>
 <section id="vShut" hidden><h1>The studio opens soon</h1><p>This is where you'll add your film, comedy special or performance and sell tickets to it. Want to be one of the first? Write to <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a>.</p></section>
 
-<section id="vIn" hidden><h1>Put your show on</h1><p>Add a film, comedy special or performance for free. Set your price, share the link, and get paid for every ticket. PrvtView takes <span id="cutT">10% plus $0.49</span> per paid ticket, and nothing if you don't sell.</p>
+<section id="vIn" hidden><h1>Put your show on</h1><p>Add a film, comedy special or performance for free. Set your price, share the link, and get paid for every ticket. PrvtView takes <span id="cutT">3% plus $0.84</span> per paid ticket, and nothing if you don't sell.</p>
 <form id="fMail" style="max-width:420px;margin-top:26px"><label>Your email<input id="mail" type="email" autocomplete="email" required></label><button class="b go">Email me a code</button><p class="d" style="font-size:15px">You need to be 18 or older to sell tickets. By continuing you agree to our <a href="privacy.html">privacy policy</a>.</p></form>
 <form id="fCode" style="max-width:420px;margin-top:26px" hidden><p id="sent"></p><label>Code from your email<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label><div class="row"><button class="b go">Sign in</button><button type="button" class="b plain" id="other">Use a different email</button></div></form><p class="err" role="alert"></p></section>
 
@@ -100,7 +100,7 @@ dialog{max-width:min(92vw,460px);border:0;border-radius:16px;padding:22px;backgr
 <script>
 {
 const $=i=>document.getElementById(i),S=self.PRVT&&self.PRVT.url?self.PRVT:null,usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
-let rate={p:10,f:49};const feeOf=p=>p>0?Math.round(p*rate.p/100)+rate.f:0,cutText=()=>rate.p+'%'+(rate.f?' plus '+usd(rate.f):'');
+let rate={p:3,f:84};const feeOf=p=>p>0?Math.round(p*rate.p/100)+rate.f:0,cutText=()=>rate.p+'%'+(rate.f?' plus '+usd(rate.f):'');
 let ses=null,studio=null,pay=null,shows=[],sales={},cur=null,film=null,poll,sending=false,dirty=false;
 let st;const say=m=>{$('say').textContent=m;$('say').hidden=false;clearTimeout(st);st=setTimeout(()=>$('say').hidden=true,4200)};
 const ask=(t,yes,input)=>new Promise(ok=>{const d=$('dAsk');$('askT').textContent=t;$('askY').textContent=yes;$('askI').hidden=!input;$('askI').required=!!input;$('askI').value=input&&input!==true?input:'';d.returnValue='no';d.onclose=()=>ok(d.returnValue==='yes'&&(input?$('askI').value.trim():true));d.showModal()});
