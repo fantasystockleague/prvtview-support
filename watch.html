@@ -383,10 +383,9 @@ const camera=()=>{const u=Math.min(1,s/len);path.getPointAt(u,V);const sit=ease(
 const places=[[0,'Red carpet'],[34,'Under the marquee'],[41,'Lobby'],[68,'Auditorium One'],[82,'Find your row']];let lastP='';
 
 /* ---------- sound, all generated ---------- */
-let A,out,crowd,crowdF,musG,on=true,nextN=0,beat=0;
+let A,out,musG,on=true,nextN=0,beat=0;
 const sound=()=>{if(A){A.resume();return}const X=self.AudioContext||self.webkitAudioContext;if(!X)return;A=new X;out=A.createGain();out.gain.value=on?.8:0;out.connect(A.destination);
- const b=A.createBuffer(1,A.sampleRate*4,A.sampleRate),d=b.getChannelData(0);let q=0;for(let i=0;i<d.length;i++){q=(q+.03*(Math.random()*2-1))/1.02;d[i]=q*3*(0.7+.3*Math.sin(i/A.sampleRate*Math.PI*2*3.25*(1+.2*Math.sin(i/9000))))}
- const n=A.createBufferSource();n.buffer=b;n.loop=true;crowdF=A.createBiquadFilter();crowdF.type='bandpass';crowdF.frequency.value=620;crowdF.Q.value=.6;crowd=A.createGain();crowd.gain.value=0;n.connect(crowdF).connect(crowd).connect(out);n.start();musG=A.createGain();musG.gain.value=0;musG.connect(out);nextN=A.currentTime+.1};
+ musG=A.createGain();musG.gain.value=0;musG.connect(out);nextN=A.currentTime+.1};
 const note=(f,t,l,g,type='sine')=>{const o=A.createOscillator(),e=A.createGain();o.type=type;o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.015);e.gain.exponentialRampToValueAtTime(.0008,t+l);o.connect(e).connect(musG);o.start(t);o.stop(t+l+.05)};
 const hz=m=>440*2**((m-69)/12),CH=[[50,[60,65,69,72]],[43,[59,65,69,76]],[48,[59,64,67,74]],[45,[61,64,67,70]]];
 const music=()=>{if(!A||musG.gain.value<.004)return;while(nextN<A.currentTime+.25){const bar=Math.floor(beat/4)%4,k=beat%4,c=CH[bar],nx=CH[(bar+1)%4][0];note(hz([c[0],c[0]+7,c[0]+(bar%2?4:3),nx+1][k]-12),nextN,.5,.34,'triangle');if(k===0||(k===2&&bar%2))c[1].forEach(m=>note(hz(m),nextN+(k?.2:0),1.5,.05));if(k%2)note(hz(98),nextN,.05,.02,'square');nextN+=.52;beat++}if(nextN<A.currentTime)nextN=A.currentTime+.05};
@@ -409,7 +408,7 @@ const frame=now=>{const gap=Math.min(.5,(now-last)/1000),dt=Math.min(.05,gap);la
  ribC.set(THEMES[room.theme].rib);M.cove.color.copy(ribC).multiplyScalar(house);houseL.intensity=260*house;lobL1.intensity=120*(s<75?1:0);lobL2.intensity=120*(s<80?1:.0);
  screenL.intensity=s>55?(mode==='seat'?95+(calm?0:18*Math.sin(now/420)+10*Math.sin(now/170)):60):0;
  if(s>40||tick<3)drawFilm(now);
- if(A&&tick%5===0){const t=A.currentTime,inA=ease(66,80,s);crowd.gain.setTargetAtTime(mode==='seat'?.0:(mode==='box'?.22:.62*(1-ease(38,58,s)*.72)*(1-inA*.7)),t,.35);musG.gain.setTargetAtTime(mode==='seat'?0:(mode==='box'?.12:.16+.6*ease(24,46,s)*(1-inA*.85)),t,.35);music()}
+ if(A&&tick%5===0){const t=A.currentTime,inA=ease(66,80,s);musG.gain.setTargetAtTime(mode==='seat'?0:(mode==='box'?.45:.52+.34*ease(24,46,s)*(1-inA*.85)-.42*inA),t,.35);if(mode==='walk'&&out_&&!document.hidden&&Math.random()<.07)shutter();music()}
  if(mode==='seat'&&!drag&&quietT&&now>quietT&&!room.live&&!paused&&!ended&&!document.querySelector('dialog[open]'))$('seat').classList.add('quiet');
  camera();R.render(S,C);if(mode==='seat'&&room.live)placeFilm()};
 const loop=n=>{if(!document.hidden)frame(n);else last=n;requestAnimationFrame(loop)};
@@ -424,6 +423,8 @@ const sit=()=>{if(mode==='seat')return;s=len;if(room.live){liveSit();return}v=au
  show='film';ended=paused=false;const pos=!live&&k&&k.pos>10?k.pos:0;playT=pos?5+pos:0;if(mineOn()){try{video.currentTime=pos}catch(e){}video.muted=!on}
  $('pause').textContent='Pause';$('pause').hidden=$('back').hidden=live;$('cc').hidden=mineOn()&&!caps.length;$('qa').textContent='Start Q&A';$('stub').textContent=(live?'Live only':left(k));
  go('seat');chime();if(pos)toast('Picking up where you left off');wake();$('zoom').focus({preventScroll:true})};
+/* a camera on the red carpet: two tiny clicks */
+const shutter=()=>{const g=.02+Math.random()*.05;[0,.055].forEach(d=>{const l=Math.floor(A.sampleRate*.012),b=A.createBuffer(1,l,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<l;i++)x[i]=(Math.random()*2-1)*Math.exp(-i/l*6);const n=A.createBufferSource(),f=A.createBiquadFilter(),e=A.createGain();f.type='highpass';f.frequency.value=2200;e.gain.value=g;n.buffer=b;n.connect(f).connect(e).connect(out);n.start(A.currentTime+d)})};
 const chime=()=>{if(A&&on)[79,76,72].forEach((m,i)=>{const o=A.createOscillator(),e=A.createGain(),t=A.currentTime+.2+i*.42;o.frequency.value=hz(m);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.22,t+.02);e.gain.exponentialRampToValueAtTime(.0008,t+1.6);o.connect(e).connect(out);o.start(t);o.stop(t+1.7)})};
 const wake=()=>{$('seat').classList.remove('quiet');quietT=performance.now()+5000};
 const street=()=>{if(room.live)liveOut();else if(room.window==='Live only'){delete tix[ROOMS.indexOf(room)];saveTix()}video.pause();s=0;v=auto=0;show='idle';zoom=tZoom=0;tY=tP=0;lastP='';zoomText();(room.live?liveLabels:labels)();go('box')};
