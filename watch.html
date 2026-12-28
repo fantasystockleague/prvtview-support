@@ -396,7 +396,7 @@ const applause=()=>{if(!A)return;const l=3.4,b=A.createBuffer(2,A.sampleRate*l,A
 const col=new T.Color(),hot=new T.Color('#ffedc0'),dim=new T.Color('#c9812e'),ribC=new T.Color();
 let last=performance.now(),tick=0,quietT=0;
 const frame=now=>{const gap=Math.min(.5,(now-last)/1000),dt=Math.min(.05,gap);last=now;tick++;
- if(mode==='walk'){const want=auto||(hold?5.2:0);v+=(want-v)*Math.min(1,dt*4);s=Math.min(len,s+v*dt);step+=v*dt*.42;
+ if(mode==='walk'){const want=auto||(hold?6.4:0);v+=(want-v)*Math.min(1,dt*4);s=Math.min(len,s+v*dt);step+=v*dt*.34;
   const p=places.filter(a=>s>=a[0]).pop()[1];if(p!==lastP){lastP=p;$('place').textContent=p}if(s>=len-.02)sit()}
  yaw+=(tY-yaw)*Math.min(1,dt*7);pit+=(tP-pit)*Math.min(1,dt*7);if(!drag){tY*=1-Math.min(1,dt*(mode==='walk'?1.6:.0));tP*=1-Math.min(1,dt*(mode==='walk'?1.6:0))}
  zoom+=(tZoom-zoom)*Math.min(1,dt*3);house+=((mode==='seat'?(ended?.75:show==='qa'?.4:.07):1)-house)*Math.min(1,dt*.9);
@@ -440,16 +440,16 @@ const start=()=>{const k=tixNow();const r=8,c=5; /* everyone gets the best view 
 let drag=null;const view=$('view');
 view.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:tY,b:tP,t:e.pointerType};try{view.setPointerCapture(e.pointerId)}catch(_){}wake()};
 view.onpointermove=e=>{if(mode==='seat')wake();if(!drag)return;const k=.0042;tY=Math.max(-1.7,Math.min(1.7,drag.a+(e.clientX-drag.x)*k));const dy=e.clientY-drag.y;
- if(mode==='walk'&&drag.t==='touch'&&Math.abs(dy)>Math.abs(e.clientX-drag.x)){if(e.movementY<0||dy<0)v=Math.min(6.5,v+Math.max(0,drag.y-e.clientY)*.012)}else tP=Math.max(-.7,Math.min(.8,drag.b+dy*k))};
+ if(mode==='walk'&&drag.t==='touch'&&Math.abs(dy)>Math.abs(e.clientX-drag.x)){if(e.movementY<0||dy<0)v=Math.min(8,v+Math.max(0,drag.y-e.clientY)*.012)}else tP=Math.max(-.7,Math.min(.8,drag.b+dy*k))};
 view.onpointerup=view.onpointercancel=()=>drag=null;
-addEventListener('wheel',e=>{if(mode==='walk'&&!document.querySelector('dialog[open]'))v=Math.min(6.5,Math.max(0,v+Math.abs(e.deltaY)*.02))},{passive:true});
+addEventListener('wheel',e=>{if(mode==='walk'&&!document.querySelector('dialog[open]'))v=Math.min(8,Math.max(0,v+Math.abs(e.deltaY)*.02))},{passive:true});
 /* one button walks you in. Swiping up, the scroll wheel and the up arrow still walk at your own pace */
 const h1=()=>{hold=true;auto=0;autoText()},h0=()=>hold=false,autoText=()=>{$('auto').textContent=auto?'Stop here':'Walk me in';$('auto').classList.toggle('on',!!auto)};
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT|SELECT/.test(e.target.tagName))return;if(mode==='seat'){wake();if(e.key===' '&&e.target.tagName!=='BUTTON'&&!$('pause').hidden){$('pause').click();e.preventDefault()}if(e.key==='c'&&!$('cc').hidden)$('cc').click()}
  if(mode==='walk'&&(e.key==='ArrowUp'||e.key==='w')){h1();e.preventDefault()}
  const d={ArrowLeft:.35,ArrowRight:-.35}[e.key];if(d&&mode!=='box')tY=Math.max(-1.7,Math.min(1.7,tY+d))});
 addEventListener('keyup',h0);addEventListener('blur',h0);
-$('auto').onclick=()=>{auto=auto?0:5.6;hold=false;autoText()};$('skip').onclick=()=>{s=len;sit()};
+$('auto').onclick=()=>{auto=auto?0:7.2;hold=false;autoText()};$('skip').onclick=()=>{s=len;sit()};
 const zoomText=()=>{const up=innerWidth<=innerHeight*1.05;$('zoom').textContent=tZoom?(up?'Closer view':'Show the room'):up?'Whole picture':'Fill my view'};addEventListener('resize',zoomText);zoomText();
 $('zoom').onclick=()=>{tZoom=tZoom?0:1;tY=tP=0;zoomText();wake()};
 $('clap').onclick=()=>{applause();wake();toast('The house applauds')};

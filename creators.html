@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For creators, PrvtView</title>
+<meta name="description" content="Premiere your film, comedy special or performance on PrvtView. Set your price, keep the full ticket price, and see what you would earn.">
+<meta property="og:site_name" content="PrvtView"><meta property="og:type" content="website"><meta property="og:title" content="Premiere your work on PrvtView"><meta property="og:description" content="Set your price and sell tickets to your own red carpet premiere. No fee to add a show."><meta property="og:image" content="https://fantasystockleague.github.io/prvtview-support/entrance.jpg"><meta property="og:image:alt" content="The PrvtView marquee, lit up over a red carpet"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Archivo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf5ea,#0b0908);--ink:light-dark(#14110e,#f8f0e0);--soft:light-dark(#5a5144,#d3c8b4);--line:light-dark(#ddcfb2,#4a3f2d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+header{background:#0f0d0b;border-bottom:2px solid #c49a4c}
+header div,main,footer div{max-width:760px;margin:auto;padding:0 20px}
+header div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:12px}
+header img{display:block;width:124px;height:auto;margin-right:auto}
+header a{color:#fff4dc;font-weight:600;padding:10px 0}
+main{padding-block:36px 64px}
+h1,h2{font-family:"Bodoni Moda", Didot, "Bodoni MT", "Times New Roman", serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(36px,7vw,52px);margin:0 0 10px}h2{font-size:25px;margin:38px 0 6px}
+p,li{max-width:66ch}ul{padding-left:22px}li{margin:6px 0}a{color:inherit}
+.d{color:var(--soft)}.note{border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+:focus-visible{outline:3px solid #b3862f;outline-offset:3px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer div{padding-block:20px}
+@media(max-width:480px){header div{flex-wrap:nowrap;gap:8px 16px}header img{width:104px}header a,header button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div><a href="./" aria-label="PrvtView home" style="margin-right:auto;padding:0"><img src="logo.svg" alt="PrvtView" width="124" height="58"></a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div></header>
+<style>
+.card{border:2px solid var(--line);border-radius:18px;padding:22px;margin:28px 0}.card h2{margin-top:0}
+label{display:flex;justify-content:space-between;font-weight:600;margin-top:16px}output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:34px;margin:4px 0 0;accent-color:#b3862f}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:20px 0 6px}.big div{border-top:2px solid #c49a4c;padding-top:10px}
+.big b{display:block;font:700 34px/1.15 "Bodoni Moda",Didot,serif;font-variant-numeric:tabular-nums}
+.go{display:inline-block;padding:13px 24px;border-radius:12px;background:#dcb96b;color:#14110e;font-weight:700;text-decoration:none}
+ol{padding-left:22px}ol li{padding-left:4px}h3{font-size:18px;margin:22px 0 2px}h3+p{margin-top:0}
+</style>
+<main>
+<h1>Premiere your work</h1>
+<p>Give your film, comedy special or performance a red carpet, a marquee with its name in lights, and an audience that bought a ticket to see it.</p>
+<div class="card"><h2>What you could earn</h2>
+<label for="p">Ticket price <output id="pO" for="p">$5</output></label><input type="range" id="p" min="1" max="50" value="5">
+<label for="n">Tickets sold <output id="nO" for="n">100</output></label><input type="range" id="n" min="10" max="2000" step="10" value="100">
+<div class="big" aria-live="polite"><div><b id="you">$500</b>for you</div><div><b id="fan">$5.99</b>each fan pays</div></div>
+<p class="d" id="fee">PrvtView adds a booking fee of $0.99 to each ticket. You keep the whole ticket price.</p>
+<p class="d" style="margin-bottom:0">An example, not a promise. What you earn depends on how many tickets you sell, and any taxes are yours to pay.</p></div>
+<h2>How it works</h2>
+<ol><li><b>Add your show for free.</b> Upload your video, choose the look of your lobby, and set your price and opening time.</li>
+<li><b>We look it over.</b> Every show is checked before it opens. If something needs to change, we tell you what.</li>
+<li><b>Share your link.</b> It shows your title on the marquee. Fans get a ticket, walk the red carpet and watch on their phone, computer or TV.</li>
+<li><b>Get paid.</b> Stripe sends your earnings to your bank on the 1st of each month.</li></ol>
+<h2>Good to know</h2>
+<h3>Do I keep the rights?</h3><p>Yes. Your work stays yours. You can stop selling tickets at any time, and people who already bought one keep the time they paid for. You need to hold the rights to everything in it, including the music.</p>
+<h3>Can I change the price?</h3><p>Any time, even while tickets are on sale. People who already bought keep the price they paid. You can also make a show free.</p>
+<h3>How is my film protected?</h3><p>It plays only for people with a ticket, on one screen at a time. Each viewer's ticket code can show faintly over the picture, so a copy can be traced. No service can stop every recording.</p>
+<h3>How long can people watch?</h3><p>You choose, from 24 hours to 30 days after they press play.</p>
+<h3>What does it cost me?</h3><p>Nothing to add a show. The booking fee is added to the fan's total. If you'd rather cover it yourself, you can.</p>
+<p style="margin-top:34px">PrvtView isn't open to the public yet. We're choosing the first shows now.</p>
+<p><a class="go" href="mailto:prvtviewapp@gmail.com?subject=I%20have%20something%20to%20premiere&body=Title%3A%0AWhat%20it%20is%20(film%2C%20comedy%2C%20performance)%3A%0ALength%3A%0AA%20link%20to%20a%20trailer%20or%20clip%3A">Tell us about your show</a></p>
+</main>
+<script src="config.js"></script>
+<script>(()=>{const $=i=>document.getElementById(i),usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});let r={p:3,f:84};
+const draw=()=>{const c=$('p').value*100,n=+$('n').value,f=Math.round(c*r.p/100)+r.f;$('pO').textContent=usd(c);$('nO').textContent=n.toLocaleString('en-US');$('you').textContent=usd(c*n);$('fan').textContent=usd(c+f);$('fee').textContent='PrvtView adds a booking fee of '+usd(f)+' to each ticket. You keep the whole ticket price.'};
+$('p').oninput=$('n').oninput=draw;draw();
+const S=self.PRVT;if(S)fetch(S.url+'/rest/v1/rpc/fee_rule',{method:'POST',headers:{apikey:S.key,'Content-Type':'application/json'},body:'{}'}).then(x=>x.json()).then(x=>{if(x&&x[0]){r={p:+x[0].percent,f:x[0].fixed_cents};draw()}}).catch(()=>{})})()</script>
+<footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
+</body>
+</html>
