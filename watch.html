@@ -224,7 +224,7 @@ ROOMS[0]=mine;let room=mine;
 const save=()=>{try{localStorage.setItem('prvtview.room',JSON.stringify(mine))}catch(e){}};
 let rate={p:3,f:84};/* a sheet opens at its top with its title read out, and no button looking chosen */
 const openSheet=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){openSheet.call(this);const h=this.querySelector('h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus()}this.scrollTop=0};
-const upper=t=>t.toUpperCase().replace(/\bPRVTVIEW\b/g,'PrvtView');const fee=r=>r.price?(Math.round(r.price*rate.p)+rate.f)/100:0;
+const upper=t=>t.toUpperCase().replace(/\bPRVTVIEW\b/g,'PrvtView');const fee=r=>r.price?(Math.round(r.price*rate.p)+rate.f)/100:0,allIn=r=>r.price+(r.pass?fee(r):0);
 
 /* the film file is kept in this browser only */
 const idb=f=>new Promise((ok,no)=>{const q=indexedDB.open('prvtview',1);q.onupgradeneeded=()=>q.result.createObjectStore('film');q.onerror=()=>no(q.error);q.onsuccess=()=>{const s=q.result.transaction('film','readwrite').objectStore('film'),r=f(s);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}});
@@ -484,12 +484,12 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='studio'){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 
 /* ---------- box office ---------- */
-const labels=()=>{$('bTitle').textContent=room.title;$('bMeta').textContent=[room.by,room.format,room.window==='Live only'?'Live only':'Watch for '+room.window].join(' · ');const k=tixNow();$('direct').hidden=!k;if(k){$('buy').textContent='Walk the red carpet';if(k.start&&k.end)$('bMeta').textContent=room.by+' · '+left(k)}else $('buy').textContent=room.price?'Get a ticket, '+usd(room.price):'Get a free ticket'};
+const labels=()=>{$('bTitle').textContent=room.title;$('bMeta').textContent=[room.by,room.format,room.window==='Live only'?'Live only':'Watch for '+room.window].join(' · ');const k=tixNow();$('direct').hidden=!k;if(k){$('buy').textContent='Walk the red carpet';if(k.start&&k.end)$('bMeta').textContent=room.by+' · '+left(k)}else $('buy').textContent=room.price?'Get a ticket, '+usd(allIn(room)):'Get a free ticket'};
 const priceBox=()=>{const f=room.pass?fee(room):0;$('cPrice').textContent=usd(room.price);$('cFee').textContent=room.pass?usd(f):'Included';$('cTotal').textContent=room.price?usd(room.price+f):'Free';$('refP').hidden=!room.live||!room.price;['cPrice','cFee'].forEach(i=>{$(i).hidden=$(i).previousElementSibling.hidden=!room.price})};
 $('buy').onclick=()=>{sound();if(tixNow()){start();return}if(room.live){liveBuy();return}$('tkP').textContent=room.title+', '+room.by;priceBox();$('enter').textContent='Get ticket and walk in';$('dTicket').showModal()};
 $('enter').onclick=()=>{if(room.live){livePay();return}tix[ROOMS.indexOf(room)]={code:'PV-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'7'),bought:Date.now(),pos:0};saveTix();$('dTicket').close();start()};
 $('direct').onclick=()=>{start();s=len;sit()};
-$('listings').onclick=()=>{$('list').replaceChildren(...ROOMS.map((r,i)=>{const b=document.createElement('button'),c=cv(256,384),n=document.createElement('b'),j=document.createElement('i');paintPoster(c,r,i%4);n.textContent=r.title;j.textContent=r.live?r.by+', '+(r.price?usd(r.price):'free'):(i?'Sample, ':'Your room, ')+usd(r.price);b.append(c,n,j);b.onclick=()=>{room=r;paint();room.live?liveLabels():labels();$('dList').close();size()};return b}));$('dList').showModal()};
+$('listings').onclick=()=>{$('list').replaceChildren(...ROOMS.map((r,i)=>{const b=document.createElement('button'),c=cv(256,384),n=document.createElement('b'),j=document.createElement('i');paintPoster(c,r,i%4);n.textContent=r.title;j.textContent=r.live?r.by+', '+(r.price?usd(allIn(r)):'free'):(i?'Sample, ':'Your room, ')+usd(allIn(r));b.append(c,n,j);b.onclick=()=>{room=r;paint();room.live?liveLabels():labels();$('dList').close();size()};return b}));$('dList').showModal()};
 
 /* ---------- studio ---------- */
 $('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<label><input type="radio" name="th" value="${k}" id="th-${k}"><span style="background:linear-gradient(90deg,${t.wall} 0 34%,${t.carpet} 34% 66%,${t.rib} 66%)"></span>${t.n}</label>`).join('');
@@ -506,7 +506,7 @@ $('doors').onclick=()=>{if(mine.open){mine.open=false}else{const n=checks();if(n
 $('preview').onclick=()=>{$('studio').close();room=mine;if(mode!=='box')street();delete tix[0];saveTix();paint();labels();size();$('buy').click()};
 $('openStudio').onclick=()=>{fill();$('studio').showModal()};
 $('reset').onclick=()=>{Object.assign(mine,DEF);save();setFilm(null);setCaps('');$('fFile').value=$('fCaps').value='';idb(d=>d.delete('one')).catch(()=>{});idb(d=>d.delete('caps')).catch(()=>{});delete tix[0];saveTix();room=mine;fill();paint();labels();toast('Room One is back to its starting look')};
-$('copy').onclick=()=>{const t=`You're invited: ${mine.title} by ${mine.by}. ${mine.line}. Tickets ${mine.price?usd(mine.price):'free'}, on PrvtView, on your phone or TV.`;navigator.clipboard.writeText(t).then(()=>toast('Invite copied'),()=>toast(t))};
+$('copy').onclick=()=>{const t=`You're invited: ${mine.title} by ${mine.by}. ${mine.line}. Tickets ${mine.price?usd(allIn(mine)):'free'}, on PrvtView, on your phone or TV.`;navigator.clipboard.writeText(t).then(()=>toast('Invite copied'),()=>toast(t))};
 
 /* ---------- live box office: only when the build is given a PrvtView server ---------- */
 const LV=self.PRVT&&self.PRVT.url?self.PRVT:null;let ses=null,beat30,playing=null;
