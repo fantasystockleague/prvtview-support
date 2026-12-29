@@ -137,7 +137,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:16px 0;align-
 <dialog class="sheet" id="dAcct" aria-labelledby="acH">
 <div class="top"><div><h2 id="acH">Sign in</h2><p id="acP">We'll email you a code. No password needed.</p></div><button data-close>Close</button></div>
 <form id="fEmail"><label>Email<input class="in" id="aEmail" type="email" autocomplete="email" required></label><button class="go wide">Email me a code</button>
-<p class="sm">By continuing you confirm you're 13 or older and agree to our <a id="lnkPriv" href="#" style="color:inherit">privacy policy</a>.</p></form>
+<p class="sm">By continuing you confirm you're 13 or older and agree to our <a id="lnkTerm2" href="#" style="color:inherit">terms</a> and <a id="lnkPriv" href="#" style="color:inherit">privacy policy</a>.</p></form>
 <form id="fCode" hidden><label><span id="aCodeT">Code from your email</span><input class="in" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label><button class="go wide">Sign in</button><button type="button" class="plain wide" id="aBack" style="margin-top:6px">Use a different email</button></form>
 <div id="aIn" hidden><h3 style="font-size:21px;margin-bottom:8px">Your tickets</h3><ul id="mine"></ul>
 <h3 style="font-size:21px;margin:18px 0 8px">Watch on your TV</h3><p class="sm">Open PrvtView on your TV and type the code it shows. Only use a code from a TV you're looking at.</p>
@@ -561,7 +561,7 @@ $('aOut').onclick=async()=>{const t=ses.access_token;setSes(null);raw('/auth/v1/
 form('fTv','aErr',async()=>{await api('/functions/v1/tv-link',{body:{approve:$('aTv').value}});$('aTv').value='';$('dAcct').close();toast('Your TV is signed in')});
 $('aDel').onclick=()=>{$('fDel').hidden=false;$('aConf').value='';$('aConf').focus()};
 form('fDel','aErr',async()=>{if($('aConf').value.trim().toLowerCase()!=='delete')throw new Error('Type delete to confirm.');await api('/functions/v1/delete-account',{body:{confirm:'delete'}});setSes(null);$('dAcct').close();if(mode!=='box')street();toast('Your account is deleted');liveLoad().catch(()=>{})});
-$('aHelp').onclick=()=>ext(LV.site+'support.html');$('lnkPriv').onclick=e=>{e.preventDefault();ext(LV.site+'privacy.html')};$('lnkTerms').onclick=e=>{e.preventDefault();ext(LV.site+'terms.html')};
+$('aHelp').onclick=()=>ext(LV.site+'support.html');$('lnkPriv').onclick=e=>{e.preventDefault();ext(LV.site+'privacy.html')};$('lnkTerms').onclick=$('lnkTerm2').onclick=e=>{e.preventDefault();ext(LV.site+'terms.html')};
 $('report').onclick=()=>{$('rErr').textContent='';$('film')?.setAttribute('hidden','');$('dReport').showModal()};$('dReport').addEventListener('close',()=>$('film')?.removeAttribute('hidden'));
 form('fRep','rErr',async()=>{await api('/rest/v1/reports',{quiet:true,body:{room_id:room.id,reporter_id:ses.user.id,reason:$('rWhy').value,details:$('rMore').value.trim()||null}});$('dReport').close();toast('Report sent. Thank you.')});
 $('rBlock').onclick=async()=>{try{await api('/rest/v1/blocks',{quiet:true,body:{blocker_id:ses.user.id,creator_id:room.creator}});$('dReport').close();street();await liveLoad();toast("You won't see new rooms from this creator")}catch(e){$('rErr').textContent=e.code==='23505'?'Already hidden.':e.message}};

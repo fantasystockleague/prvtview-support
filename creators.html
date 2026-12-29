@@ -67,6 +67,6 @@ ol{padding-left:22px}ol li{padding-left:4px}h3{font-size:18px;margin:22px 0 2px}
 const draw=()=>{const c=$('p').value*100,n=+$('n').value,f=Math.round(c*r.p/100)+r.f;$('pO').textContent=usd(c);$('nO').textContent=n.toLocaleString('en-US');$('you').textContent=usd(c*n);$('fan').textContent=usd(c+f);$('fee').textContent='PrvtView adds a booking fee of '+usd(f)+' to each ticket. You keep the whole ticket price.'};
 $('p').oninput=$('n').oninput=draw;draw();
 const S=self.PRVT;if(S)fetch(S.url+'/rest/v1/rpc/fee_rule',{method:'POST',headers:{apikey:S.key,'Content-Type':'application/json'},body:'{}'}).then(x=>x.json()).then(x=>{if(x&&x[0]){r={p:+x[0].percent,f:x[0].fixed_cents};draw()}}).catch(()=>{})})()</script>
-<footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
+<footer><div>PrvtView. <a href="terms.html">Terms</a>. <a href="privacy.html">Privacy</a>. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
 </body>
 </html>

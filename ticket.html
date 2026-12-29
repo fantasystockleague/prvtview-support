@@ -38,6 +38,6 @@ if(no){$('h').textContent='No ticket this time';$('p').textContent='You left che
 try{if(localStorage.getItem('prvtview.session')){const a=document.createElement('a'),w=document.createElement('p');a.href='watch.html'+(/^[0-9a-f-]{36}$/.test(id)?'?room='+id:'');a.className='go';a.textContent=no?'Back to the theater':'Go to the theater';
 $('p').textContent=no?'You left checkout before paying, so nothing was charged.':'Thanks for your payment. Your seat will be ready in a few seconds.';w.append(a);$('p').after(w)}}catch(e){}}</script>
 </main>
-<footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
+<footer><div>PrvtView. <a href="terms.html">Terms</a>. <a href="privacy.html">Privacy</a>. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
 </body>
 </html>
