@@ -582,11 +582,17 @@ const liveStart=()=>{room={live:true,title:'PrvtView',by:'PrvtView',line:'Openin
  let seen=0;const again=()=>{if(document.hidden||!ses||mode!=='box'||Date.now()-seen<3000)return;seen=Date.now();const had=!!room.ticket;liveLoad().then(()=>{if(!had&&room.ticket){$('dTicket').open&&$('dTicket').close();toast('You have your ticket. Walk in when you like.')}},()=>{})};addEventListener('focus',again);document.addEventListener('visibilitychange',again)};
 
 /* ---------- open the doors ---------- */
-if(LV)liveStart();
+if(LV&&location.hash!=='#film')liveStart();
 paint();if(!LV)labels();size();requestAnimationFrame(loop);
 idb(d=>d.get('one')).then(f=>f&&setFilm(f)).catch(()=>{});idb(d=>d.get('caps')).then(t=>t&&setCaps(t)).catch(()=>{});
 if(document.fonts)Promise.all([document.fonts.load('700 40px "Bodoni Moda"'),document.fonts.load('600 20px Archivo')]).then(paint,()=>{});
-self.prvtview={film(t){reel(t);return fc},at(x){s=x*len;camera()},frame,get len(){return len},SEATS};
+/* TVs can't draw this place live, so the studio films each show's walk-in here, one frame at a time. #film opens the page for that and nothing else */
+const filming=async(r,W=1920,H=1080,fps=30)=>{self.requestAnimationFrame=()=>0;await Promise.all([document.fonts.load('700 40px "Bodoni Moda"'),document.fonts.load('600 20px Archivo')]).catch(()=>{});
+ room={...room,...r,live:false};if(r.poster){await new Promise((ok,no)=>{if(art(room,ok))ok();else{ART[r.poster].onerror=()=>no(new Error("The poster didn't load."));setTimeout(()=>no(new Error("The poster didn't load.")),20000)}})}
+ R.setPixelRatio(1);paint();mkPath(8,centre[5]);v=yaw=pit=tY=tP=0;s=0;auto=7.2;show='idle';go('walk');R.setSize(W,H,false);C.aspect=W/H;C.fov=0;
+ const c=cv(W,H),g=c.getContext('2d',{willReadFrequently:false}),k=cv(W,H);let t=last=performance.now()+1e3,n=0,left=0;
+ return{canvas:c,part:()=>Math.min(1,s/len),next(){if(s>=len-.4)left++;else frame(t+=1000/fps);if(left>18)return false;if(!left){g.drawImage($('view'),0,0,W,H);k.getContext('2d').drawImage(c,0,0)}else g.drawImage(k,0,0);const dark=Math.max(0,1-n++/12,left/18);if(dark){g.fillStyle='rgba(0,0,0,'+dark+')';g.fillRect(0,0,W,H)}return true}}};
+self.prvtview={filming,film(t){reel(t);return fc},at(x){s=x*len;camera()},frame,get len(){return len},SEATS};
 }
 }
 </script>
