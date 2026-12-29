@@ -421,7 +421,7 @@ const frame=now=>{const gap=Math.min(.5,(now-last)/1000),dt=Math.min(.05,gap);la
  if(A&&tick%5===0){const t=A.currentTime,inA=ease(66,80,s);musG.gain.setTargetAtTime(mode==='seat'?0:(mode==='box'?.45:.52+.34*ease(24,46,s)*(1-inA*.85)-.42*inA),t,.35);if(mode==='walk'&&out_&&!document.hidden&&Math.random()<.07)shutter();music()}
  if(mode==='seat'&&!drag&&quietT&&now>quietT&&!room.live&&!paused&&!ended&&!document.querySelector('dialog[open]'))$('seat').classList.add('quiet');
  camera();R.render(S,C);if(mode==='seat'&&room.live)placeFilm()};
-const loop=n=>{if(!document.hidden)frame(n);else last=n;requestAnimationFrame(loop)};
+let filmed=false;const loop=n=>{if(filmed)return;if(!document.hidden)frame(n);else last=n;requestAnimationFrame(loop)};
 const size=()=>{const b=mode==='box'?$('box').offsetHeight:0,w=innerWidth,h=Math.max(200,innerHeight-b);
  $('view').style.height=h+'px';R.setSize(w,h,false);C.aspect=w/h;C.fov=0;camera()};
 addEventListener('resize',size);
@@ -587,7 +587,7 @@ paint();if(!LV)labels();size();requestAnimationFrame(loop);
 idb(d=>d.get('one')).then(f=>f&&setFilm(f)).catch(()=>{});idb(d=>d.get('caps')).then(t=>t&&setCaps(t)).catch(()=>{});
 if(document.fonts)Promise.all([document.fonts.load('700 40px "Bodoni Moda"'),document.fonts.load('600 20px Archivo')]).then(paint,()=>{});
 /* TVs can't draw this place live, so the studio films each show's walk-in here, one frame at a time. #film opens the page for that and nothing else */
-const filming=async(r,W=1920,H=1080,fps=30)=>{self.requestAnimationFrame=()=>0;await Promise.all([document.fonts.load('700 40px "Bodoni Moda"'),document.fonts.load('600 20px Archivo')]).catch(()=>{});
+const filming=async(r,W=1920,H=1080,fps=30)=>{filmed=true;await Promise.all([document.fonts.load('700 40px "Bodoni Moda"'),document.fonts.load('600 20px Archivo')]).catch(()=>{});
  room={...room,...r,live:false};if(r.poster){await new Promise((ok,no)=>{if(art(room,ok))ok();else{ART[r.poster].onerror=()=>no(new Error("The poster didn't load."));setTimeout(()=>no(new Error("The poster didn't load.")),20000)}})}
  R.setPixelRatio(1);paint();mkPath(8,centre[5]);v=yaw=pit=tY=tP=0;s=0;auto=7.2;show='idle';go('walk');R.setSize(W,H,false);C.aspect=W/H;C.fov=0;
  const c=cv(W,H),g=c.getContext('2d',{willReadFrequently:false}),k=cv(W,H);let t=last=performance.now()+1e3,n=0,left=0;
