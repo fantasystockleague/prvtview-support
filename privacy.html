@@ -20,6 +20,7 @@ main{padding-block:36px 64px}
 h1,h2{font-family:"Bodoni Moda", Didot, "Bodoni MT", "Times New Roman", serif;font-weight:700;line-height:1.1}
 h1{font-size:clamp(36px,7vw,52px);margin:0 0 10px}h2{font-size:25px;margin:38px 0 6px}
 p,li{max-width:66ch}ul{padding-left:22px}li{margin:6px 0}a{color:inherit}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{color:var(--soft)}
 .d{color:var(--soft)}.note{border:2px solid var(--line);border-radius:12px;padding:12px 16px}
 :focus-visible{outline:3px solid #b3862f;outline-offset:3px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer div{padding-block:20px}
@@ -31,15 +32,19 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer 
 <main>
 <h1>Privacy policy</h1>
 <p class="d">Last updated December 28, 2026. Questions: <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a>.</p>
-<h2>What we collect</h2><ul><li><b>Account:</b> your email address and the display name you choose.</li><li><b>Tickets:</b> the shows you bought, the price, and when you first pressed play.</li><li><b>Viewing:</b> which device is playing, so a ticket plays on one screen at a time, and where you left off.</li><li><b>Creators:</b> your studio name, the films and artwork you upload, and your sales.</li><li><b>Reports:</b> anything you send us about a room.</li></ul>
-<h2>What we don't do</h2><ul><li>We don't sell your information.</li><li>We don't show ads or track you across other apps and websites.</li><li>We don't use creators' uploads to train AI.</li><li>We never see your full card number or bank details.</li></ul>
-<h2>Who helps us run PrvtView</h2><p>These companies handle information for us so the service works: Supabase (accounts and records), Stripe (payments and creator payouts), Mux (video), and Google (the emails we send you). Each gets only what it needs for its job.</p>
-<h2>Ticket codes on screen</h2><p>A creator can choose to show your ticket code faintly over their film. It never shows your name or email. If a film leaks, we can match the code to the ticket.</p>
-<h2>What creators see</h2><p>Creators see how many tickets they sold and how many people started watching. They don't see your email address unless you choose to share it.</p>
-<h2>How long we keep it</h2><p>We keep your information while your account is open. After you delete your account we remove your profile and tickets. We keep sales records without your name where tax and accounting law requires it.</p>
-<h2>Your choices</h2><p>You can see, correct or delete your information at any time. To delete your account, open Account in the app and choose Delete my account, or follow the steps on the <a href="support.html#delete">support page</a>. Depending on where you live, you may have more rights under local law. Write to us and we'll help.</p>
-<h2>Children</h2><p>PrvtView is not for children under 13, and we don't knowingly collect their information. If you think a child has an account, tell us and we'll delete it.</p>
-<h2>Changes</h2><p>If we change this policy in a way that matters, we'll tell you in the app before it takes effect.</p>
+<p>We collect what we need to give you a ticket and play your show. We don't sell your information, show ads, or track you across other apps and websites. We don't use creators' uploads to train AI.</p>
+<h2>What we collect</h2>
+<table><tr><th scope="col">What</th><th scope="col">Why</th></tr><tr><td>Your email address and display name</td><td>To sign you in and send your receipts</td></tr><tr><td>The shows you have tickets for, and what you paid</td><td>To give you your tickets, handle refunds and keep our accounts</td></tr><tr><td>When you first pressed play, and which device is playing</td><td>To run your watch time and keep a ticket to one screen</td></tr><tr><td>What you write to us or put in a report</td><td>To help you and keep shows safe</td></tr><tr><td>Creators: studio name, films, artwork and sales</td><td>To show and sell your work</td></tr><tr><td>Technical details, such as your internet address and browser</td><td>Our service providers record these to run and protect the service</td></tr></table>
+<p>Where you left off in a film is saved on your own device, not with us. We never see your full card number or bank details.</p>
+<h2>Your viewing history</h2><p>We treat what you watch as private. We don't tell creators, advertisers or anyone else which shows you got or watched. We share it only with the companies that help us give you your ticket, when you ask us to, or when the law requires it.</p><p>We remove the link between you and a show no later than one year after that ticket ends, unless a refund, dispute or legal request is still open.</p>
+<h2>Who helps us run PrvtView</h2>
+<table><tr><th scope="col">Company</th><th scope="col">What it does</th></tr><tr><td>Supabase</td><td>Accounts, tickets and records</td></tr><tr><td>Stripe</td><td>Payments, receipts and creator payouts. It gets your email address and the name of the show</td></tr><tr><td>Mux</td><td>Stores and streams films</td></tr><tr><td>Google</td><td>Sends our emails and supplies the fonts on our pages</td></tr><tr><td>GitHub</td><td>Hosts our website</td></tr><tr><td>jsDelivr</td><td>Delivers code the theater page needs</td></tr></table>
+<h2>What creators see</h2><p>Creators see how many tickets they sold and how many people started watching. They don't see your name or email address. A creator can choose to show your ticket code faintly over their film. If a film leaks, we can match the code to the ticket.</p>
+<h2>How long we keep it</h2><ul><li><b>Account:</b> until you delete it.</li><li><b>Tickets and viewing:</b> up to one year after the ticket ends.</li><li><b>Sales records:</b> as long as tax and accounting rules require, without your name.</li><li><b>Films:</b> until the creator closes the show, the last ticket has ended, and they delete the file or ask us to.</li><li>Stripe keeps its own payment records under its own policy.</li></ul>
+<h2>Your choices</h2><p>You can see, correct or delete your information at any time. To delete your account, open Account in the app and choose Delete my account, or follow the steps on the <a href="support.html#delete">support page</a>. You may have more rights where you live, and we won't treat you differently for using them.</p><p>We don't track you across other websites, so nothing changes when a browser sends a "Do Not Track" signal.</p>
+<h2>Children</h2><p>PrvtView isn't for children under 13, and we don't knowingly collect their information. If you think a child has an account, write to us and we'll delete it. If you're watching with a child, a parent or guardian should use their own account.</p>
+<h2>Keeping it safe</h2><p>Information is encrypted while it travels, and only people who need it to run PrvtView can reach it. No system is perfectly secure. If something goes wrong that affects you, we'll tell you as the law requires.</p>
+<h2>Changes</h2><p>If we change this policy in a way that matters, we'll tell you before it takes effect.</p>
 </main>
 <footer><div>PrvtView. <a href="mailto:prvtviewapp@gmail.com">prvtviewapp@gmail.com</a></div></footer>
 </body>
